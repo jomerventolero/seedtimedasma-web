@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "SHCI",
     images: [
       {
-        url: "/images/og-image.jpg", // Make sure to save the image in your public folder
+        url: "/images/2.jpg",
         width: 1200,
         height: 630,
         alt: "Every decision we make, no matter how small, has the potential to change the course of our lives - Pastor Dhing Sarte",
