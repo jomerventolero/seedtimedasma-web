@@ -149,6 +149,7 @@ const ConnectPage = () => {
                     Dasmarinas, Cavite</p>
                   </div>
                 </div>
+                {/*
                 <div className="flex items-center space-x-3">
                   <Phone className="w-6 h-6 text-blue-600 flex-shrink-0" />
                   <div>
@@ -156,6 +157,7 @@ const ConnectPage = () => {
                     <p className="text-gray-600">+63 912 345 6789</p>
                   </div>
                 </div>
+                */}
                 <div className="flex items-center space-x-3">
                   <Mail className="w-6 h-6 text-blue-600 flex-shrink-0" />
                   <div>
