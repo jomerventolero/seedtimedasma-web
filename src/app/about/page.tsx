@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 const AboutPage = () => {
@@ -24,19 +23,19 @@ const AboutPage = () => {
             <div className="space-y-4">
               <div>
                 <h3 className="text-xl font-semibold text-blue-600">Evangelism First</h3>
-                <p className="text-gray-600">We exist to share Christ's love and message with boldness and compassion.</p>
+                <p className="text-gray-600">We exist to share Christ&lsquo;s love and message with boldness and compassion.</p>
               </div>
               <div>
                 <h3 className="text-xl font-semibold text-blue-600">Faith at Work</h3>
-                <p className="text-gray-600">We walk by faith in every challenge, trusting God's promises to move mountains.</p>
+                <p className="text-gray-600">We walk by faith in every challenge, trusting God&lsquo;s promises to move mountains.</p>
               </div>
               <div>
                 <h3 className="text-xl font-semibold text-blue-600">G12 Discipleship</h3>
-                <p className="text-gray-600">We replicate Jesus' one‑to‑one and one‑to‑twelve mentorship pattern.</p>
+                <p className="text-gray-600">We replicate Jesus&lsquo; one‑to‑one and one‑to‑twelve mentorship pattern.</p>
               </div>
               <div>
                 <h3 className="text-xl font-semibold text-blue-600">Spirit‑Empowered</h3>
-                <p className="text-gray-600">We honor the Holy Spirit's presence, gifts, and guidance in all we do.</p>
+                <p className="text-gray-600">We honor the Holy Spirit&lsquo;s presence, gifts, and guidance in all we do.</p>
               </div>
               <div>
                 <h3 className="text-xl font-semibold text-blue-600">Community & Compassion</h3>
@@ -54,7 +53,7 @@ const AboutPage = () => {
           <div className="space-y-6">
             <h2 className="text-4xl font-bold text-gray-900">Join the Family</h2>
             <p className="text-lg text-gray-600">
-              At SHCI, you're not just a visitor—you're family. Whether you're exploring faith for the first time or looking for a place to serve, you'll find belonging here.
+              At SHCI, you&lsquo;re not just a visitor—you&lsquo;re family. Whether you&lsquo;re exploring faith for the first time or looking for a place to serve, you&lsquo;ll find belonging here.
             </p>
             <div className="space-y-4">
               <h3 className="text-xl font-semibold text-gray-900">We invite you to:</h3>
