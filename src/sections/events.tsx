@@ -3,9 +3,9 @@ import React from 'react'
 const Events = () => {
   return (
     <>
-      <div className="">
+      <section className="py-16 px-4 bg-gray-50">
         
-      </div>
+      </section>
     </>
   )
 }

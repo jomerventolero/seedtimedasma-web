@@ -1,6 +1,6 @@
 "use client"
 import React, { useState } from 'react'
-import { Send, MapPin, Phone, Mail } from 'lucide-react'
+import { Send, MapPin, Mail } from 'lucide-react'
 
 const ConnectPage = () => {
   const [formData, setFormData] = useState({
