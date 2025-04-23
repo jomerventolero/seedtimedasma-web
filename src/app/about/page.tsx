@@ -61,7 +61,7 @@ const AboutPage = () => {
               <ul className="space-y-2 text-gray-600">
                 <li className="flex items-center">
                   <ArrowRight className="w-5 h-5 text-blue-600 mr-2" />
-                  Visit our Sunday Worship Service (10 AM English, 6 PM Tagalog)
+                  Visit our Sunday Worship Service (10:30 AM)
                 </li>
                 <li className="flex items-center">
                   <ArrowRight className="w-5 h-5 text-blue-600 mr-2" />
