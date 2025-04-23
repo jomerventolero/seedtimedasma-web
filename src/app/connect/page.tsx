@@ -33,6 +33,7 @@ const ConnectPage = () => {
       setFormData({ name: '', email: '', phone: '', message: '' })
     } catch (error) {
       setStatus('error')
+      console.error(error)
     } finally {
       setLoading(false)
     }
@@ -45,7 +46,7 @@ const ConnectPage = () => {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Connect With Us</h1>
           <p className="text-lg text-gray-600">
-            We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            We&lsquo;d love to hear from you. Send us a message and we&lsquo;ll respond as soon as possible.
           </p>
         </div>
 

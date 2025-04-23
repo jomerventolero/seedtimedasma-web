@@ -17,7 +17,7 @@ const EventsPage = () => {
             Under Development
           </h1>
           <p className="text-lg text-gray-600 mb-8">
-            We're working hard to bring you an amazing experience. 
+            We&lsquo;re working hard to bring you an amazing experience. 
             Please check back soon!
           </p>
 

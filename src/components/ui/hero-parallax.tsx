@@ -7,6 +7,7 @@ import {
   useSpring,
   MotionValue,
 } from "motion/react";
+import Image from "next/image";
 
 
 
@@ -142,7 +143,7 @@ export const ProductCard = ({
         target="_blank"
         className="block group-hover/product:shadow-2xl "
       >
-        <img
+        <Image
           src={product.thumbnail}
           height="600"
           width="600"

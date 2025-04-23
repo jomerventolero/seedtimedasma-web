@@ -15,12 +15,12 @@ export default function Home() {
       thumbnail: "/images/2.jpg"
     },
     {
-      title: "𝗚𝗼𝗱 𝘄𝗼𝗻’𝘁 𝗺𝗼𝘃𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝗮 𝗵𝗲𝗮𝗿𝘁 𝘁𝗵𝗮𝘁 𝗶𝘀𝗻’𝘁 𝗳𝘂𝗹𝗹𝘆 𝗛𝗶𝘀.",
+      title: "𝗚𝗼𝗱 𝘄𝗼𝗻𝘁 𝗺𝗼𝘃𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝗮 𝗵𝗲𝗮𝗿𝘁 𝘁𝗵𝗮𝘁 𝗶𝘀𝗻𝘁 𝗳𝘂𝗹𝗹𝘆 𝗛𝗶𝘀.",
       link: "https://www.facebook.com/share/p/1HhhvxBCpt/",
       thumbnail: "/images/3.jpg"
     },
     {
-      title: "𝗝𝗲𝘀𝘂𝘀 𝗗𝗶𝗲𝗱 𝗳𝗼𝗿 𝗨𝘀—𝗡𝗼𝘄, 𝗟𝗲𝘁’𝘀 𝗟𝗶𝘃𝗲 𝗳𝗼𝗿 𝗛𝗶𝗺!",
+      title: "𝗝𝗲𝘀𝘂𝘀 𝗗𝗶𝗲𝗱 𝗳𝗼𝗿 𝗨𝘀—𝗡𝗼𝘄, 𝗟𝗲𝘁𝘀 𝗟𝗶𝘃𝗲 𝗳𝗼𝗿 𝗛𝗶𝗺!",
       link: "https://www.facebook.com/share/p/12KbcuDG1Ld/",
       thumbnail: "/images/4.jpg"
     },
@@ -35,7 +35,7 @@ export default function Home() {
       thumbnail: "/images/6.jpg"
     },
     {
-      title: "𝗧𝗿𝘂𝗲 𝘄𝗼𝗿𝘀𝗵𝗶𝗽 𝗶𝘀 𝗺𝗼𝗿𝗲 𝘁𝗵𝗮𝗻 𝗮 𝘀𝗼𝗻𝗴, 𝗶𝘁’𝘀 𝗮 𝗹𝗶𝗳𝗲 𝗳𝘂𝗹𝗹𝘆 𝘀𝘂𝗿𝗿𝗲𝗻𝗱𝗲𝗿𝗲𝗱 𝘁𝗼 𝗛𝗶𝗺",
+      title: "𝗧𝗿𝘂𝗲 𝘄𝗼𝗿𝘀𝗵𝗶𝗽 𝗶𝘀 𝗺𝗼𝗿𝗲 𝘁𝗵𝗮𝗻 𝗮 𝘀𝗼𝗻𝗴, 𝗶𝘁𝘀 𝗮 𝗹𝗶𝗳𝗲 𝗳𝘂𝗹𝗹𝘆 𝘀𝘂𝗿𝗿𝗲𝗻𝗱𝗲𝗿𝗲𝗱 𝘁𝗼 𝗛𝗶𝗺",
       link: "https://www.facebook.com/share/p/1UpHsm2eTo/",
       thumbnail: "/images/7.jpg"
     },
@@ -65,12 +65,12 @@ export default function Home() {
       thumbnail: "/images/2.jpg"
     },
     {
-      title: "𝗚𝗼𝗱 𝘄𝗼𝗻’𝘁 𝗺𝗼𝘃𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝗮 𝗵𝗲𝗮𝗿𝘁 𝘁𝗵𝗮𝘁 𝗶𝘀𝗻’𝘁 𝗳𝘂𝗹𝗹𝘆 𝗛𝗶𝘀.",
+      title: "𝗚𝗼𝗱 𝘄𝗼𝗻&lsquo;𝘁 𝗺𝗼𝘃𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝗮 𝗵𝗲𝗮𝗿𝘁 𝘁𝗵𝗮𝘁 𝗶𝘀𝗻𝘁 𝗳𝘂𝗹𝗹𝘆 𝗛𝗶𝘀.",
       link: "https://www.facebook.com/share/p/1HhhvxBCpt/",
       thumbnail: "/images/3.jpg"
     },
     {
-      title: "𝗝𝗲𝘀𝘂𝘀 𝗗𝗶𝗲𝗱 𝗳𝗼𝗿 𝗨𝘀—𝗡𝗼𝘄, 𝗟𝗲𝘁’𝘀 𝗟𝗶𝘃𝗲 𝗳𝗼𝗿 𝗛𝗶𝗺!",
+      title: "𝗝𝗲𝘀𝘂𝘀 𝗗𝗶𝗲𝗱 𝗳𝗼𝗿 𝗨𝘀—𝗡𝗼𝘄, 𝗟𝗲𝘁𝘀 𝗟𝗶𝘃𝗲 𝗳𝗼𝗿 𝗛𝗶𝗺!",
       link: "https://www.facebook.com/share/p/12KbcuDG1Ld/",
       thumbnail: "/images/4.jpg"
     },
@@ -85,7 +85,7 @@ export default function Home() {
       thumbnail: "/images/6.jpg"
     },
     {
-      title: "𝗧𝗿𝘂𝗲 𝘄𝗼𝗿𝘀𝗵𝗶𝗽 𝗶𝘀 𝗺𝗼𝗿𝗲 𝘁𝗵𝗮𝗻 𝗮 𝘀𝗼𝗻𝗴, 𝗶𝘁’𝘀 𝗮 𝗹𝗶𝗳𝗲 𝗳𝘂𝗹𝗹𝘆 𝘀𝘂𝗿𝗿𝗲𝗻𝗱𝗲𝗿𝗲𝗱 𝘁𝗼 𝗛𝗶𝗺",
+      title: "𝗧𝗿𝘂𝗲 𝘄𝗼𝗿𝘀𝗵𝗶𝗽 𝗶𝘀 𝗺𝗼𝗿𝗲 𝘁𝗵𝗮𝗻 𝗮 𝘀𝗼𝗻𝗴, 𝗶𝘁𝘀 𝗮 𝗹𝗶𝗳𝗲 𝗳𝘂𝗹𝗹𝘆 𝘀𝘂𝗿𝗿𝗲𝗻𝗱𝗲𝗿𝗲𝗱 𝘁𝗼 𝗛𝗶𝗺",
       link: "https://www.facebook.com/share/p/1UpHsm2eTo/",
       thumbnail: "/images/7.jpg"
     },

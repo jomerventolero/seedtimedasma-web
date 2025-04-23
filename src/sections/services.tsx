@@ -79,7 +79,7 @@ const Services = () => {
               <Church className="w-6 h-6 text-yellow-600" />
             </div>
             <h3 className="text-xl font-semibold mb-2">Ask for Prayer</h3>
-            <p className="text-gray-600">We'd love to pray with you.</p>
+            <p className="text-gray-600">We&lsquo;d love to pray with you.</p>
             <a href="https://www.facebook.com/SHCIFAMILY/" target='_blank' className="mt-4 text-blue-600 hover:text-blue-800 font-medium">
               Request Prayer →
             </a>

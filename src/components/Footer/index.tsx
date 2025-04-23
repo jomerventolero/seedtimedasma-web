@@ -23,7 +23,7 @@ const Footer = () => {
               />
             </Link>
             <p className="text-sm">
-              Building lives, transforming communities, and advancing God's kingdom through the power of His Word.
+              Building lives, transforming communities, and advancing Gods kingdom through the power of His Word.
             </p>
           </div>
 
