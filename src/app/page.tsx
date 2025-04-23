@@ -65,7 +65,7 @@ export default function Home() {
       thumbnail: "/images/2.jpg"
     },
     {
-      title: "𝗚𝗼𝗱 𝘄𝗼𝗻&lsquo;𝘁 𝗺𝗼𝘃𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝗮 𝗵𝗲𝗮𝗿𝘁 𝘁𝗵𝗮𝘁 𝗶𝘀𝗻𝘁 𝗳𝘂𝗹𝗹𝘆 𝗛𝗶𝘀.",
+      title: "𝗚𝗼𝗱 𝘄𝗼𝗻𝘁 𝗺𝗼𝘃𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝗮 𝗵𝗲𝗮𝗿𝘁 𝘁𝗵𝗮𝘁 𝗶𝘀𝗻𝘁 𝗳𝘂𝗹𝗹𝘆 𝗛𝗶𝘀.",
       link: "https://www.facebook.com/share/p/1HhhvxBCpt/",
       thumbnail: "/images/3.jpg"
     },
