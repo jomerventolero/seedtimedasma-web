@@ -1,103 +1,115 @@
-import Image from "next/image";
+
+import { HeroParallax } from "@/components/ui/hero-parallax";
+import Services from "@/sections/services";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const items = [
+    {
+      title: "𝗧𝗵𝗲 𝗟𝗲𝗴𝗮𝗰𝘆 𝗼𝗳 𝗥𝗲𝘀𝘂𝗿𝗿𝗲𝗰𝘁𝗶𝗼𝗻 𝗣𝗼𝘄𝗲𝗿",
+      link: "https://www.facebook.com/share/p/18MDpQXBb8/",
+      thumbnail: "/images/1.jpg"
+    },
+    {
+      title: "𝗘𝘃𝗲𝗿𝘆 𝗖𝗵𝗼𝗶𝗰𝗲 𝗖𝗼𝘂𝗻𝘁𝘀.",
+      link: "https://www.facebook.com/share/p/12LDZE18KHM/",
+      thumbnail: "/images/2.jpg"
+    },
+    {
+      title: "𝗚𝗼𝗱 𝘄𝗼𝗻’𝘁 𝗺𝗼𝘃𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝗮 𝗵𝗲𝗮𝗿𝘁 𝘁𝗵𝗮𝘁 𝗶𝘀𝗻’𝘁 𝗳𝘂𝗹𝗹𝘆 𝗛𝗶𝘀.",
+      link: "https://www.facebook.com/share/p/1HhhvxBCpt/",
+      thumbnail: "/images/3.jpg"
+    },
+    {
+      title: "𝗝𝗲𝘀𝘂𝘀 𝗗𝗶𝗲𝗱 𝗳𝗼𝗿 𝗨𝘀—𝗡𝗼𝘄, 𝗟𝗲𝘁’𝘀 𝗟𝗶𝘃𝗲 𝗳𝗼𝗿 𝗛𝗶𝗺!",
+      link: "https://www.facebook.com/share/p/12KbcuDG1Ld/",
+      thumbnail: "/images/4.jpg"
+    },
+    {
+      title: "𝗧𝗵𝗲 𝗟𝗲𝗴𝗮𝗰𝘆 𝗼𝗳 𝗔𝘂𝘁𝗵𝗼𝗿𝗶𝘁𝘆 𝗶𝗻 𝗖𝗵𝗿𝗶𝘀𝘁 ",
+      link: "https://www.facebook.com/share/p/1BS1QPy8aY/",
+      thumbnail: "/images/5.jpg"
+    },
+    {
+      title: "𝗧𝗿𝘂𝗲 𝘂𝗻𝗶𝘁𝘆 𝗶𝘀 𝗯𝘂𝗶𝗹𝘁 𝘄𝗵𝗲𝗻 𝘄𝗲 𝗰𝗵𝗼𝗼𝘀𝗲 𝘁𝗼 𝗯𝗿𝗲𝗮𝗸 𝗱𝗼𝘄𝗻 𝘁𝗵𝗲 𝘄𝗮𝗹𝗹𝘀 𝘁𝗵𝗮𝘁 𝗱𝗶𝘃𝗶𝗱𝗲 𝘂𝘀.",
+      link: "https://www.facebook.com/share/p/191VoKoYkZ/",
+      thumbnail: "/images/6.jpg"
+    },
+    {
+      title: "𝗧𝗿𝘂𝗲 𝘄𝗼𝗿𝘀𝗵𝗶𝗽 𝗶𝘀 𝗺𝗼𝗿𝗲 𝘁𝗵𝗮𝗻 𝗮 𝘀𝗼𝗻𝗴, 𝗶𝘁’𝘀 𝗮 𝗹𝗶𝗳𝗲 𝗳𝘂𝗹𝗹𝘆 𝘀𝘂𝗿𝗿𝗲𝗻𝗱𝗲𝗿𝗲𝗱 𝘁𝗼 𝗛𝗶𝗺",
+      link: "https://www.facebook.com/share/p/1UpHsm2eTo/",
+      thumbnail: "/images/7.jpg"
+    },
+    {
+      title: "𝗙𝗶𝗿𝗺 𝗶𝗻 𝗙𝗮𝗶𝘁𝗵, 𝗥𝗼𝗼𝘁𝗲𝗱 𝗶𝗻 𝗖𝗵𝗿𝗶𝘀𝘁",
+      link: "https://www.facebook.com/share/p/16GmAHKag6/",
+      thumbnail: "/images/8.jpg"
+    },
+    {
+      title: "The Story of Jesus feeding the 5,000",
+      link: "https://www.facebook.com/share/p/169p6eXiJT/",
+      thumbnail: "/images/9.jpg"
+    },
+    {
+      title: "In Christ we are called to share our faith effectively",
+      link: "https://www.facebook.com/share/p/16nMZaTRvW/",
+      thumbnail: "/images/10.jpg"
+    },
+    {
+      title: "𝗧𝗵𝗲 𝗟𝗲𝗴𝗮𝗰𝘆 𝗼𝗳 𝗥𝗲𝘀𝘂𝗿𝗿𝗲𝗰𝘁𝗶𝗼𝗻 𝗣𝗼𝘄𝗲𝗿",
+      link: "https://www.facebook.com/share/p/18MDpQXBb8/",
+      thumbnail: "/images/1.jpg"
+    },
+    {
+      title: "𝗘𝘃𝗲𝗿𝘆 𝗖𝗵𝗼𝗶𝗰𝗲 𝗖𝗼𝘂𝗻𝘁𝘀.",
+      link: "https://www.facebook.com/share/p/12LDZE18KHM/",
+      thumbnail: "/images/2.jpg"
+    },
+    {
+      title: "𝗚𝗼𝗱 𝘄𝗼𝗻’𝘁 𝗺𝗼𝘃𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝗮 𝗵𝗲𝗮𝗿𝘁 𝘁𝗵𝗮𝘁 𝗶𝘀𝗻’𝘁 𝗳𝘂𝗹𝗹𝘆 𝗛𝗶𝘀.",
+      link: "https://www.facebook.com/share/p/1HhhvxBCpt/",
+      thumbnail: "/images/3.jpg"
+    },
+    {
+      title: "𝗝𝗲𝘀𝘂𝘀 𝗗𝗶𝗲𝗱 𝗳𝗼𝗿 𝗨𝘀—𝗡𝗼𝘄, 𝗟𝗲𝘁’𝘀 𝗟𝗶𝘃𝗲 𝗳𝗼𝗿 𝗛𝗶𝗺!",
+      link: "https://www.facebook.com/share/p/12KbcuDG1Ld/",
+      thumbnail: "/images/4.jpg"
+    },
+    {
+      title: "𝗧𝗵𝗲 𝗟𝗲𝗴𝗮𝗰𝘆 𝗼𝗳 𝗔𝘂𝘁𝗵𝗼𝗿𝗶𝘁𝘆 𝗶𝗻 𝗖𝗵𝗿𝗶𝘀𝘁 ",
+      link: "https://www.facebook.com/share/p/1BS1QPy8aY/",
+      thumbnail: "/images/5.jpg"
+    },
+    {
+      title: "𝗧𝗿𝘂𝗲 𝘂𝗻𝗶𝘁𝘆 𝗶𝘀 𝗯𝘂𝗶𝗹𝘁 𝘄𝗵𝗲𝗻 𝘄𝗲 𝗰𝗵𝗼𝗼𝘀𝗲 𝘁𝗼 𝗯𝗿𝗲𝗮𝗸 𝗱𝗼𝘄𝗻 𝘁𝗵𝗲 𝘄𝗮𝗹𝗹𝘀 𝘁𝗵𝗮𝘁 𝗱𝗶𝘃𝗶𝗱𝗲 𝘂𝘀.",
+      link: "https://www.facebook.com/share/p/191VoKoYkZ/",
+      thumbnail: "/images/6.jpg"
+    },
+    {
+      title: "𝗧𝗿𝘂𝗲 𝘄𝗼𝗿𝘀𝗵𝗶𝗽 𝗶𝘀 𝗺𝗼𝗿𝗲 𝘁𝗵𝗮𝗻 𝗮 𝘀𝗼𝗻𝗴, 𝗶𝘁’𝘀 𝗮 𝗹𝗶𝗳𝗲 𝗳𝘂𝗹𝗹𝘆 𝘀𝘂𝗿𝗿𝗲𝗻𝗱𝗲𝗿𝗲𝗱 𝘁𝗼 𝗛𝗶𝗺",
+      link: "https://www.facebook.com/share/p/1UpHsm2eTo/",
+      thumbnail: "/images/7.jpg"
+    },
+    {
+      title: "𝗙𝗶𝗿𝗺 𝗶𝗻 𝗙𝗮𝗶𝘁𝗵, 𝗥𝗼𝗼𝘁𝗲𝗱 𝗶𝗻 𝗖𝗵𝗿𝗶𝘀𝘁",
+      link: "https://www.facebook.com/share/p/16GmAHKag6/",
+      thumbnail: "/images/8.jpg"
+    },
+    {
+      title: "The Story of Jesus feeding the 5,000",
+      link: "https://www.facebook.com/share/p/169p6eXiJT/",
+      thumbnail: "/images/9.jpg"
+    },
+    {
+      title: "In Christ we are called to share our faith effectively",
+      link: "https://www.facebook.com/share/p/16nMZaTRvW/",
+      thumbnail: "/images/10.jpg"
+    },
+  ]
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+  return (
+    <div className="flex flex-col min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
+      <HeroParallax products={items}/>
+      <Services />
     </div>
   );
 }
