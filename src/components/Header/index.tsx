@@ -40,7 +40,7 @@ const Header = () => {
               <Link
                 key={item.name}
                 href={item.href}
-                className="flex items-center space-x-2 text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium"
+                className="flex items-center space-x-2 text-gray-700 hover:text-orange-400 hover:scale-105 hover:translate-y-0.5 duration-300 transition-all px-3 py-2 rounded-md text-sm font-medium"
                 target={`${item.newTab ? "_blank" : ""}`}
               >
                 {item.icon}
