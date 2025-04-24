@@ -218,7 +218,7 @@ export default function UnderDevelopmentPage() {
               </motion.div>
             </Link>
 
-            <Link href="/contact">
+            <Link href="/connect">
               <motion.div
                 whileHover={{ scale: 1.05, y: -5 }}
                 whileTap={{ scale: 0.95 }}
