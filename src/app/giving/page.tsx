@@ -25,7 +25,7 @@ const GivingPage = () => {
           {/* Button */}
           <Link
             href="/"
-            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-orange-400 hover:bg-orange-500 transition-colors"
+            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gradient-to-r from-pink-400 to-orange-400 hover:scale-105 transition-all"
           >
             Return Home
           </Link>

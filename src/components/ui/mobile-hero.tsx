@@ -152,7 +152,7 @@ export default function MobileHeroSectionLight() {
               target="_blank"
               className="w-64 rounded-full bg-gradient-to-r from-pink-500 to-orange-600 px-6 py-3 font-medium text-white shadow-md transition-all hover:shadow-lg"
             >
-              Join Us on Sunday
+              Join us on Sunday
             </Link>
           </motion.div>
         </div>

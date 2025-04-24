@@ -2,9 +2,10 @@
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import MobileHeroSectionLight from "@/components/ui/mobile-hero";
 import Services from "@/sections/services";
+import { useIsMounted } from "@/hooks/useIsMounted";
 
 export default function Home() {
-
+  const isMounted = useIsMounted();
   const items = [
     {
       title: "𝗧𝗵𝗲 𝗟𝗲𝗴𝗮𝗰𝘆 𝗼𝗳 𝗥𝗲𝘀𝘂𝗿𝗿𝗲𝗰𝘁𝗶𝗼𝗻 𝗣𝗼𝘄𝗲𝗿",
@@ -110,8 +111,12 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <MobileHeroSectionLight />
-      <HeroParallax products={items}/>
+      {isMounted && (
+        <>
+          {isMounted && <MobileHeroSectionLight />}
+          <HeroParallax products={items} />
+        </>
+      )}
       <Services />
     </div>
   );

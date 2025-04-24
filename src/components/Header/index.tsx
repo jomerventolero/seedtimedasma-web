@@ -81,20 +81,22 @@ const Header = () => {
                   {navItems.map((item) => (
                     <motion.div
                       key={item.name}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 0, y: -20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -20 }}
                       transition={{ duration: 0.3, delay: 0.1 }}
                     >
+                      <hr />
                       <Link
                         href={item.href}
-                        className="flex flex-col items-center space-y-2 text-3xl font-medium text-gray-900 hover:text-blue-600 transition-colors border border-slate-200 px-96 py-2"
+                        className="flex flex-col items-center space-y-2 text-3xl font-medium text-gray-900 hover:text-blue-600 transition-colors  px-20 py-2"
                         onClick={() => setIsMenuOpen(false)}
                         target={`${item.newTab ? "_blank" : ""}`}
                       >
                         {React.cloneElement(item.icon, { className: "w-8 h-8" })}
                         <span>{item.name}</span>
                       </Link>
+                      <hr />
                     </motion.div>
                   ))}
                 </div>
