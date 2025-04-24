@@ -249,27 +249,6 @@ export default function UnderDevelopmentPage() {
         </motion.div>
       </div>
 
-      {/* Footer */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 1.2 }}
-        className="relative z-10 mt-auto border-t border-gray-200 bg-white py-6"
-      >
-        <div className="container mx-auto flex flex-col items-center justify-between px-4 text-center sm:flex-row sm:text-left">
-          <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} Your Company. All rights reserved.
-          </p>
-          <div className="mt-4 flex items-center gap-4 sm:mt-0">
-            <Link href="/privacy" className="text-sm text-gray-500 hover:text-blue-600">
-              Privacy Policy
-            </Link>
-            <Link href="/contact" className="text-sm text-gray-500 hover:text-blue-600">
-              Contact
-            </Link>
-          </div>
-        </div>
-      </motion.div>
     </div>
   )
 }
