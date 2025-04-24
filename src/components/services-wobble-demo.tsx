@@ -29,7 +29,7 @@ export function ServicesWobbleCardDemo() {
           width={500}
           height={500}
           alt="Sunday Service"
-          className="absolute -right-4 lg:-right-[10%] -bottom-10 object-cover h-[120%] rounded-2xl opacity-50"
+          className="absolute -right-4 lg:-right-[10%] -bottom-10 object-cover h-[120%] rounded-2xl opacity-50 hidden sm:block"
         />
       </WobbleCard>
       
@@ -49,7 +49,7 @@ export function ServicesWobbleCardDemo() {
           width={500}
           height={500}
           alt="Sunday Service"
-          className="absolute -right-4 lg:-right-[20%] -bottom-10 object-cover h-[120%] rounded-2xl opacity-30"
+          className="absolute -right-4 lg:-right-[20%] -bottom-10 object-cover h-[120%] rounded-2xl opacity-30 hidden sm:block"
         />
       </WobbleCard>
 
@@ -71,7 +71,7 @@ export function ServicesWobbleCardDemo() {
           width={500}
           height={500}
           alt="Mid-Week Service"
-          className="absolute -right-10 md:-right-[10%] lg:-right-[10%] -bottom-10 object-cover h-[120%] rounded-2xl opacity-50"
+          className="absolute -right-10 md:-right-[10%] lg:-right-[10%] -bottom-10 object-cover h-[120%] rounded-2xl opacity-50 hidden sm:block"
         />
       </WobbleCard>
     </div>
