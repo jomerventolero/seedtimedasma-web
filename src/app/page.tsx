@@ -2,10 +2,8 @@
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import MobileHeroSectionLight from "@/components/ui/mobile-hero";
 import Services from "@/sections/services";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export default function Home() {
-  const isTabletOrLarger = useMediaQuery("(min-width: 768px)");
 
   const items = [
     {

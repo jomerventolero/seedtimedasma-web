@@ -2,18 +2,15 @@
 
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
-import { ChevronDown, Menu } from "lucide-react"
 import Link from "next/link"
 
 export default function MobileHeroSectionLight() {
-  const [isVisible, setIsVisible] = useState(false)
   const [currentWordIndex, setCurrentWordIndex] = useState(0)
   const [scrollY, setScrollY] = useState(0)
 
   const words = ["Making", "Jesus", "Known", "One", "Life", "at", "a", "Time"]
 
   useEffect(() => {
-    setIsVisible(true)
 
     const handleScroll = () => {
       setScrollY(window.scrollY)
@@ -24,6 +21,7 @@ export default function MobileHeroSectionLight() {
     const wordInterval = setInterval(() => {
       setCurrentWordIndex((prev) => (prev + 1) % words.length)
     }, 1000)
+    
 
     return () => {
       window.removeEventListener("scroll", handleScroll)
