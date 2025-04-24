@@ -141,7 +141,7 @@ export default function Custom404() {
           transition={{ duration: 0.5, delay: 0.6 }}
           className="mb-8 max-w-md text-lg text-gray-600"
         >
-          We couldn't find the page you're looking for. The path may have changed or the page may no longer exist.
+          We couldn&lsquo;t find the page you&lsquo;re looking for. The path may have changed or the page may no longer exist.
         </motion.p>
 
         <motion.div
