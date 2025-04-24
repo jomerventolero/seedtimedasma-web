@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect } from 'react'
-import { Church, Users, ListTodo, Clock } from 'lucide-react'
+import { Church, Users, ListTodo } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useIsMounted } from "@/hooks/useIsMounted"
 import { ServicesWobbleCardDemo } from '@/components/services-wobble-demo'
