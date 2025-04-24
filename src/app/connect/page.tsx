@@ -170,8 +170,8 @@ const ConnectPage = () => {
 
             {/* Google Map */}
             <div className="bg-white p-8 rounded-lg shadow-lg">
-              <div className="aspect-video w-full">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3865.916243683649!2d120.96579438520014!3d14.316297648245657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d569c36a06b5%3A0x6e22769aedc45cec!2sSeedtime%20%26%20Harvest%20Mission%20Church!5e0!3m2!1sen!2sph!4v1745434023853!5m2!1sen!2sph" width="600" height="450" allowFullScreen loading="lazy"></iframe>
+              <div className="aspect-square sm:aspect-video w-full">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3865.916243683649!2d120.96579438520014!3d14.316297648245657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d569c36a06b5%3A0x6e22769aedc45cec!2sSeedtime%20%26%20Harvest%20Mission%20Church!5e0!3m2!1sen!2sph!4v1745434023853!5m2!1sen!2sph" className='w-[350px] h-[450px] sm:w-[550px] sm:h-[450px]' allowFullScreen loading="lazy"></iframe>
               </div>
             </div>
           </div>
