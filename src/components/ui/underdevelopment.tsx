@@ -5,6 +5,7 @@ import { motion } from "motion/react"
 import Link from "next/link"
 import { Home, ArrowLeft, Construction } from "lucide-react"
 import { useIsMounted } from "@/hooks/useIsMounted"
+import { Skeleton } from "./skeleton"
 
 export default function UnderDevelopmentPage() {
   const isMounted = useIsMounted()
@@ -16,8 +17,38 @@ export default function UnderDevelopmentPage() {
     }
   }, [isMounted])
 
+  // Loading skeleton state
   if (!isMounted) {
-    return null // or a loading state
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 p-4">
+        <div className="container mx-auto flex min-h-screen flex-col items-center justify-center space-y-8">
+          {/* Icon skeleton */}
+          <Skeleton className="h-16 w-16 rounded-full" />
+          
+          {/* Title skeleton */}
+          <div className="space-y-4 text-center">
+            <Skeleton className="mx-auto h-8 w-64" />
+            <Skeleton className="mx-auto h-24 w-96" />
+          </div>
+
+          {/* Description skeleton */}
+          <Skeleton className="h-6 w-full max-w-md" />
+
+          {/* Buttons skeleton */}
+          <div className="flex space-x-4">
+            <Skeleton className="h-12 w-32" />
+            <Skeleton className="h-12 w-32" />
+          </div>
+
+          {/* Navigation cards skeleton */}
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[...Array(3)].map((_, i) => (
+              <Skeleton key={i} className="h-24 w-full sm:w-48" />
+            ))}
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (

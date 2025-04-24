@@ -4,6 +4,7 @@ import React, { useEffect } from 'react'
 import { Church, Users, ListTodo, Clock } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useIsMounted } from "@/hooks/useIsMounted"
+import { ServicesWobbleCardDemo } from '@/components/services-wobble-demo'
 
 const Services = () => {
   const isMounted = useIsMounted()
@@ -148,58 +149,13 @@ const Services = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
           ></motion.div>
         </motion.div>
-        
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          variants={staggerChildren}
-        >
-          {/* Sunday Service Card */}
-          <motion.div 
-            className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow"
-            variants={fadeIn}
-            whileHover={{ y: -10, transition: { duration: 0.3 } }}
-          >
-            <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
-              <Clock className="w-6 h-6 text-orange-500" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Sunday Service</h3>
-            <p className="text-gray-600 mb-2">Main Worship Service</p>
-            <p className="text-orange-500 font-medium">10:30 AM</p>
-          </motion.div>
-
-          {/* Youth Service Card */}
-          <motion.div 
-            className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow"
-            variants={fadeIn}
-            whileHover={{ y: -10, transition: { duration: 0.3 } }}
-          >
-            <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
-              <Clock className="w-6 h-6 text-orange-500" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Youth LAUD</h3>
-            <p className="text-gray-600 mb-2">Youth Gathering</p>
-            <p className="text-orange-500 font-medium">Friday @ 6:00 PM</p>
-          </motion.div>
-
-          {/* Mid-Week Service Card */}
-          <motion.div 
-            className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow"
-            variants={fadeIn}
-            whileHover={{ y: -10, transition: { duration: 0.3 } }}
-          >
-            <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
-              <Clock className="w-6 h-6 text-orange-500" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Mid-Week Service</h3>
-            <p className="text-gray-600 mb-2">Prayer & Trainings</p>
-            <p className="text-orange-500 font-medium">Wednesday @ 7:00 PM</p>
-          </motion.div>
-        </motion.div>
       </motion.div>
+
+      <ServicesWobbleCardDemo />
 
       {/* Services Cards */}
       <motion.div 
-        className="max-w-7xl mx-auto"
+        className="max-w-7xl mx-auto py-8"
         initial="initial"
         whileInView="animate"
         viewport={{ once: true, amount: 0.2 }}
