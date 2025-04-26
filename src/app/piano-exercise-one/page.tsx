@@ -277,6 +277,7 @@ const PianoMajorScaleExercise = () => {
                                                         onKeyDown={(e) => handleKeyDown(currentScale, index, e)}
                                                         className="bg-black/20 text-white border-purple-500/30 w-12 h-12 text-center font-bold text-lg"
                                                         maxLength={2}
+                                                        placeholder={JSON.stringify(index + 1)}
                                                     />
                                                     {index < NOTES_IN_SCALE - 1 && (
                                                         <span className="text-white font-bold">→</span>
