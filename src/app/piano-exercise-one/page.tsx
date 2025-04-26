@@ -1,5 +1,5 @@
 "use client"
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -17,24 +17,6 @@ import { ArrowRight, ArrowLeft, CheckCircle, Music, BookOpen, Keyboard } from 'l
 
 // Directus API URL (replace with your actual Directus URL)
 const DIRECTUS_URL = process.env.NEXT_PUBLIC_DIRECTUS_URL || 'https://velosai.pro'; // Fallback to a default, but it should be in .env
-
-// Helper function to construct the major scale (for feedback)
-const constructMajorScale = (root: string): string => {
-    const notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-    const scale = [];
-    const startIndex = notes.indexOf(root.slice(0, 1).toUpperCase() + root.slice(1)); //handles C# and C
-
-    if (startIndex === -1) {
-        return "Invalid root note"; // Error Handling
-    }
-
-    const pattern = [0, 2, 2, 1, 2, 2, 2, 1]; // Whole and half steps
-
-    for (let i = 0; i < 8; i++) {
-        scale.push(notes[(startIndex + pattern[i]) % notes.length]);
-    }
-    return scale.join(' - ');
-};
 
 // Array of major scales
 const majorScales = [
