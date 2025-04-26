@@ -3,22 +3,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Guitar, KeyboardMusic, Drum } from 'lucide-react';
 import { cn } from "@/lib/utils"
+import Image from 'next/image';
 
 const WorkshopPage = () => {
-    // Orange color palette (adjust as needed)
-    const orange = {
-        50: '#FFF3E0',
-        100: '#FFE0B2',
-        200: '#FFCC80',
-        300: '#FFB74D',
-        400: '#FFA726',
-        500: '#FF9800', // Main orange
-        600: '#FB8C00',
-        700: '#F57C00',
-        800: '#EF6C00',
-        900: '#E65100',
-    };
-
     // Reusable component for workshop sections
     const WorkshopSection = ({
         title,
@@ -43,7 +30,7 @@ const WorkshopPage = () => {
             {isImageLeft ? (
                 <>
                     <div className="md:w-1/2">
-                        <img
+                        <Image
                             src={imageUrl}
                             alt={title}
                             className="rounded-lg shadow-lg w-full max-h-[300px] object-cover"
@@ -79,7 +66,7 @@ const WorkshopPage = () => {
                         </p>
                     </div>
                     <div className="md:w-1/2">
-                        <img
+                        <Image
                             src={imageUrl}
                             alt={title}
                             className="rounded-lg shadow-lg w-full max-h-[300px] object-cover"
