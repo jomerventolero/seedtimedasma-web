@@ -22,7 +22,7 @@ const DIRECTUS_URL = process.env.NEXT_PUBLIC_DIRECTUS_URL || 'https://velosai.pr
 const constructMajorScale = (root: string): string => {
     const notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     const scale = [];
-    let startIndex = notes.indexOf(root.slice(0, 1).toUpperCase() + root.slice(1)); //handles C# and C
+    const startIndex = notes.indexOf(root.slice(0, 1).toUpperCase() + root.slice(1)); //handles C# and C
 
     if (startIndex === -1) {
         return "Invalid root note"; // Error Handling
@@ -130,23 +130,17 @@ const PianoMajorScaleExercise = () => {
             // Optionally, clear the form after successful submission
             setFormData({ Name: '' });
             setCurrentStep(0); // Go back to the first step
-        } catch (error: any) {
+        } catch (error: unknown) {
             setSubmissionStatus('error');
-            setErrorMessage(error.message || 'An error occurred while submitting the data.');
+            if (error instanceof Error) {
+                setErrorMessage(error.message);
+            } else {
+                setErrorMessage('An error occurred while submitting the data.');
+            }
         } finally {
             setIsSubmitting(false);
         }
     };
-
-    // Memoized scale display for performance
-    const ScaleDisplay = useCallback(({ scale }: { scale: string }) => {
-        const scaleNotes = constructMajorScale(scale);
-        return (
-            <div className="text-xl font-semibold text-center text-blue-400">
-                {scaleNotes}
-            </div>
-        );
-    }, []);
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-black p-4 md:p-8 flex items-center justify-center">
