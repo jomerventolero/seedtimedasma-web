@@ -2,7 +2,7 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Menu, X, Info, Calendar, Users, Heart, LogIn, TvMinimalPlay } from 'lucide-react'
+import { Menu, X, Info, Calendar, Users, Heart, Music, LogIn, TvMinimalPlay } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const Header = () => {
@@ -14,6 +14,7 @@ const Header = () => {
     { name: 'Connect', href: '/connect', icon: <Users className="w-5 h-5" />, newTab: false },
     { name: 'Giving', href: '/giving', icon: <Heart className="w-5 h-5" />, newTab: false },
     { name: 'Live Stream', href: '/livestream', icon: <TvMinimalPlay className="w-5 h-5" />, newTab: false },
+    { name: 'Music Workshop', href: '/workshops', icon: <Music className="w-5 h-5" />, newTab: false },
     { name: 'Login', href: 'https://velosai.pro', icon: <LogIn className="w-5 h-5" />, newTab: true },
   ]
 
