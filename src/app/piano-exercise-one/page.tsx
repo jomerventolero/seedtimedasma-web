@@ -1,9 +1,8 @@
 "use client"
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import {
   Card,
   CardContent,
@@ -24,7 +23,7 @@ const majorScales = [
 ];
 
 // Map for converting scale names to Directus field names
-const scaleToFieldMap: Record<string, string> = {
+const scaleToFieldMap = {
     'C': 'c_answer',
     'G': 'g_answer',
     'D': 'd_answer',
@@ -46,6 +45,9 @@ const cardVariants = {
     exit: { opacity: 0, x: -20, transition: { duration: 0.2 } },
 };
 
+// Number of notes in a major scale (including the octave)
+const NOTES_IN_SCALE = 8;
+
 interface FormData {
     Name: string;
     [key: string]: string;
@@ -57,12 +59,82 @@ const PianoMajorScaleExercise = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
+    const [scaleInputs, setScaleInputs] = useState<{ [scale: string]: string[] }>({});
+    
+    // Create a ref array for each scale's inputs
+    const inputRefs = useRef<{ [scale: string]: HTMLInputElement[] }>({});
 
     const currentScale = majorScales[currentStep - 1];
     const totalSteps = majorScales.length + 1; // Include the name step
 
+    // Initialize input refs and scale inputs
+    useEffect(() => {
+        majorScales.forEach(scale => {
+            if (!inputRefs.current[scale]) {
+                inputRefs.current[scale] = Array(NOTES_IN_SCALE).fill(null);
+            }
+            
+            if (!scaleInputs[scale]) {
+                // Initialize with empty strings
+                setScaleInputs(prev => ({
+                    ...prev,
+                    [scale]: Array(NOTES_IN_SCALE).fill('')
+                }));
+            }
+        });
+    }, [scaleInputs]);
+
+    // Convert OTP-style inputs to comma-separated string
+    useEffect(() => {
+        Object.keys(scaleInputs).forEach(scale => {
+            const scaleNotesArray = scaleInputs[scale] || Array(NOTES_IN_SCALE).fill('');
+            const scaleNotesString = scaleNotesArray.filter(note => note).join(',');
+            
+            setFormData(prev => ({
+                ...prev,
+                [scale]: scaleNotesString
+            }));
+        });
+    }, [scaleInputs]);
+
     const handleInputChange = (field: string, value: string) => {
         setFormData((prev) => ({ ...prev, [field]: value }));
+    };
+
+    const handleScaleInputChange = (scale: string, index: number, value: string) => {
+        // Only allow valid music notes (C, D, E, F, G, A, B, plus # and b)
+        // Convert to uppercase and limit to 2 characters
+        const validatedValue = value.toUpperCase().slice(0, 2);
+        
+        setScaleInputs(prev => {
+            const newInputs = [...(prev[scale] || Array(NOTES_IN_SCALE).fill(''))];
+            newInputs[index] = validatedValue;
+            return { ...prev, [scale]: newInputs };
+        });
+        
+        // Auto-focus next input if there is a value and it's not the last input
+        if (value && index < NOTES_IN_SCALE - 1) {
+            setTimeout(() => {
+                inputRefs.current[scale][index + 1]?.focus();
+            }, 10);
+        }
+    };
+
+    const handleKeyDown = (scale: string, index: number, e: React.KeyboardEvent) => {
+        // Move to previous input on backspace if current input is empty
+        if (e.key === 'Backspace' && !scaleInputs[scale][index] && index > 0) {
+            inputRefs.current[scale][index - 1]?.focus();
+        }
+        
+        // Move to next input on right arrow if there is text
+        if (e.key === 'ArrowRight' && index < NOTES_IN_SCALE - 1) {
+            inputRefs.current[scale][index + 1]?.focus();
+        }
+        
+        // Move to previous input on left arrow
+        if (e.key === 'ArrowLeft' && index > 0) {
+            inputRefs.current[scale][index - 1]?.focus();
+        }
     };
 
     const handleNext = () => {
@@ -71,7 +143,6 @@ const PianoMajorScaleExercise = () => {
             return;
         }
         setErrorMessage(''); // Clear error message
-        // Modified condition: Allow going to the review step
         setCurrentStep((prev) => Math.min(prev + 1, totalSteps));
     };
 
@@ -86,13 +157,13 @@ const PianoMajorScaleExercise = () => {
 
         try {
             // Transform formData to match Directus field names
-            const directusData: Record<string, string> = {
+            const directusData: { [key: string]: string } = {
                 name: formData.Name
             };
 
             // Map each scale answer to its corresponding Directus field name
             majorScales.forEach(scale => {
-                const fieldName = scaleToFieldMap[scale];
+                const fieldName = scaleToFieldMap[scale as keyof typeof scaleToFieldMap];
                 directusData[fieldName] = formData[scale] || '';
             });
 
@@ -111,8 +182,9 @@ const PianoMajorScaleExercise = () => {
             setSubmissionStatus('success');
             // Optionally, clear the form after successful submission
             setFormData({ Name: '' });
+            setScaleInputs({});
             setCurrentStep(0); // Go back to the first step
-        } catch (error: unknown) {
+        } catch (error) {
             setSubmissionStatus('error');
             if (error instanceof Error) {
                 setErrorMessage(error.message);
@@ -182,20 +254,40 @@ const PianoMajorScaleExercise = () => {
                                     <CardDescription className="text-gray-300 text-2xl">
                                         Write the notes of the {currentScale} major scale.
                                     </CardDescription>
-                                    {/*<ScaleDisplay scale={currentScale} />*/}
                                 </CardHeader>
                                 <CardContent>
                                     <div className="mb-4">
-                                        <Label htmlFor={`answer-${currentScale}`} className="text-white py-2">
-                                            Answer (e.g., C - D - E - F - G - A - B - C)
+                                        <Label htmlFor={`answer-${currentScale}`} className="text-white py-2 block mb-2">
+                                            Enter each note of the scale:
                                         </Label>
-                                        <Textarea
-                                            id={`answer-${currentScale}`}
-                                            value={formData[currentScale] || ''}
-                                            onChange={(e) => handleInputChange(currentScale, e.target.value)}
-                                            placeholder="Enter the notes of the scale..."
-                                            className="bg-black/20 text-white border-purple-500/30 placeholder:text-gray-500 min-h-[4rem]"
-                                        />
+                                        <div className="flex flex-wrap gap-2 items-center">
+                                            {Array.from({ length: NOTES_IN_SCALE }).map((_, index) => (
+                                                <React.Fragment key={`${currentScale}-${index}`}>
+                                                    <Input
+                                                        ref={el => {
+                                                            if (el && !inputRefs.current[currentScale]) {
+                                                                inputRefs.current[currentScale] = [];
+                                                            }
+                                                            if (el) {
+                                                                inputRefs.current[currentScale][index] = el;
+                                                            }
+                                                        }}
+                                                        value={scaleInputs[currentScale]?.[index] || ''}
+                                                        onChange={(e) => handleScaleInputChange(currentScale, index, e.target.value)}
+                                                        onKeyDown={(e) => handleKeyDown(currentScale, index, e)}
+                                                        className="bg-black/20 text-white border-purple-500/30 w-12 h-12 text-center font-bold text-lg"
+                                                        maxLength={2}
+                                                    />
+                                                    {index < NOTES_IN_SCALE - 1 && (
+                                                        <span className="text-white font-bold">→</span>
+                                                    )}
+                                                </React.Fragment>
+                                            ))}
+                                        </div>
+                                        <p className="text-gray-400 mt-3 text-sm">
+                                            Example format: C, D, E, F, G, A, B, C (Use # for sharps and b for flats)<br/>
+                                            You can go back to the fields to edit and add # (sharps) or b (flats)
+                                        </p>
                                     </div>
                                 </CardContent>
                                 <CardFooter className="flex justify-between">
@@ -206,9 +298,8 @@ const PianoMajorScaleExercise = () => {
                                         <ArrowLeft className="mr-2 w-4 h-4" /> Previous
                                     </Button>
                                     <Button
-                                         onClick={handleNext}
+                                        onClick={handleNext}
                                         className="bg-purple-500/90 text-white hover:bg-purple-500"
-
                                     >
                                         Next <ArrowRight className="ml-2 w-4 h-4" />
                                     </Button>
@@ -216,13 +307,14 @@ const PianoMajorScaleExercise = () => {
                             </Card>
                         </motion.div>
                     )}
+                    
                     {currentStep === totalSteps && (
-                        <motion.div key="submit-step" variants={cardVariants} initial="hidden" animate="visible" exit="exit" className='py-20'>
+                        <motion.div key="submit-step" variants={cardVariants} initial="hidden" animate="visible" exit="exit" className="py-20">
                             <Card className="bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl">
                                 <CardHeader>
                                     <CardTitle className="text-2xl font-bold text-white flex items-center gap-2">
                                         <BookOpen className="w-6 h-6" />
-                                         Review and Submit
+                                        Review and Submit
                                     </CardTitle>
                                     <CardDescription className="text-gray-300">
                                         Please review your answers before submitting.
@@ -239,10 +331,6 @@ const PianoMajorScaleExercise = () => {
                                                     <span className="font-semibold">{scale} Major:</span>{' '}
                                                     {formData[scale] || <span className="text-gray-500 italic">Not answered</span>}
                                                 </p>
-                                                {/*
-                                                <p className="text-gray-400 text-sm ml-4">
-                                                    Correct Answer: {constructMajorScale(scale)}
-                                                </p>*/}
                                             </div>
                                         ))}
                                     </div>
