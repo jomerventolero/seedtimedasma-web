@@ -25,7 +25,7 @@ const WorkshopPage = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeInOut' }}
             viewport={{ once: true }} // Only animate once
-            className="flex flex-col md:flex-row items-center justify-center gap-8 py-12"
+            className="flex flex-col md:flex-row items-center justify-center gap-8 py-12 text-gray-700"
         >
             {isImageLeft ? (
                 <>
@@ -34,9 +34,11 @@ const WorkshopPage = () => {
                             src={imageUrl}
                             alt={title}
                             className="rounded-lg shadow-lg w-full max-h-[300px] object-cover"
+                            width={1024}
+                            height={512}
                         />
                     </div>
-                    <div className="md:w-1/2 text-gray-200">
+                    <div className="md:w-1/2 text-gray-800">
                         <h2 className={cn(
                             "text-3xl font-bold mb-4 flex items-center gap-3",
                             "text-transparent bg-clip-text",
@@ -52,7 +54,7 @@ const WorkshopPage = () => {
                 </>
             ) : (
                 <>
-                    <div className="md:w-1/2 text-gray-200">
+                    <div className="md:w-1/2 text-gray-800">
                          <h2 className={cn(
                             "text-3xl font-bold mb-4 flex items-center gap-3",
                             "text-transparent bg-clip-text",
@@ -70,6 +72,8 @@ const WorkshopPage = () => {
                             src={imageUrl}
                             alt={title}
                             className="rounded-lg shadow-lg w-full max-h-[300px] object-cover"
+                            width={512}
+                            height={256}
                         />
                     </div>
                 </>
@@ -78,7 +82,7 @@ const WorkshopPage = () => {
     );
 
     return (
-        <div className="bg-gray-900 min-h-screen p-8 py-20">
+        <div className="bg-white min-h-screen p-8 py-20">
             <div className="container mx-auto">
                 <h1 className={cn(
                     "text-5xl font-bold text-center mb-12",
@@ -94,7 +98,7 @@ const WorkshopPage = () => {
                                 In our Guitar Workshop, you'll learn not only the basics of chords, strumming, and rhythm, but how to play with a heart for worship. Whether you're just starting out or already experienced, we'll teach you techniques for playing during live services — from leading songs with acoustic guitar to supporting the band with tasteful electric guitar parts. Grow your skills to help lead people into the presence of God through music."
                     imageUrl="/images/guitar.jpg"
                     isImageLeft={true}
-                    icon={<Guitar className="w-8 h-8" />}
+                    icon={<Guitar className="w-8 h-8" color="#ff6600"/>}
                 />
 
                 <WorkshopSection
@@ -102,7 +106,7 @@ const WorkshopPage = () => {
                     description="The piano is a powerful tool for worship leading, prayer time, and personal devotion. Our Piano Workshop will help you build the skills to play smoothly for church services — from understanding simple chord progressions for contemporary worship to accompanying hymns. We'll focus on playing sensitively for worship settings, following the flow of the Holy Spirit, and using music as a vessel for ministry."
                     imageUrl="/images/piano.jpg"
                     isImageLeft={false}
-                    icon={<KeyboardMusic className="w-8 h-8" />}
+                    icon={<KeyboardMusic className="w-8 h-8" color="#ff6600"/>}
                 />
 
                 <WorkshopSection
@@ -110,7 +114,7 @@ const WorkshopPage = () => {
                     description="Bass guitar holds the foundation of the worship band, carrying rhythm and depth that people don't just hear — they feel. In this Bass Workshop, you'll learn how to lock in with the drummer, play worship basslines that are simple but powerful, and keep the groove steady to support the rest of the team. Learn how a strong bass can make a difference in leading the congregation into deeper worship."
                     imageUrl="/images/bass.jpeg"
                     isImageLeft={true}
-                    icon={<Guitar className="w-8 h-8" />}
+                    icon={<Guitar className="w-8 h-8" color="#ff6600"/>}
                 />
 
                 <WorkshopSection
@@ -118,7 +122,7 @@ const WorkshopPage = () => {
                     description="Drums drive the energy of worship and create an atmosphere where people can freely express praise. Our Drum Workshop teaches not just rhythm and technique, but how to drum for the glory of God. You’ll learn how to play dynamically, follow worship leaders, and use drums to lead people from lively praise to intimate worship moments — all while keeping the heart of a servant musician."
                     imageUrl="/images/drum.webp"
                     isImageLeft={false}
-                    icon={<Drum className="w-8 h-8" />}
+                    icon={<Drum className="w-8 h-8" color="#ff6600"/>}
                 />
             </div>
         </div>
