@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { SiteChrome } from "@/components/SiteChrome";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
+import { buildOgImageUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -14,30 +24,76 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const DEFAULT_DESCRIPTION =
+  "Welcome home! At Seedtime & Harvest Church International (SHCI), we are a Christ-centered, Spirit-filled, and Bible-believing church in Dasmariñas, Cavite. Join us every Sunday at 10:30 AM.";
+
+const DEFAULT_OG_IMAGE = buildOgImageUrl({
+  title: SITE_NAME,
+  eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:30 AM",
+});
+
 export const metadata: Metadata = {
-  title: "Seedtime & Harvest Church International",
-  description: "Welcome home! At SHCI, we are a Christ-centered, Spirit-filled, and Bible-believing community of believers in Dasmariñas, Cavite. As a Born Again Christian church, our mission is clear: to share the Gospel, strengthen faith, and transform lives through the love and power of Jesus Christ.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Seedtime & Harvest Church International | Dasmariñas, Cavite",
+    template: "%s | Seedtime & Harvest Church International",
+  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "Seedtime and Harvest Church International",
+    "SHCI Dasmariñas",
+    "Born Again Christian church Dasmariñas Cavite",
+    "Christian church San Nicolas II Dasmariñas",
+    "Sunday worship service Cavite",
+    "Youth LAUD Dasmariñas",
+    "G12 church Cavite",
+    "Church music workshops Dasmariñas",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo/shci-logo.png", type: "image/png" },
+    ],
+    apple: [{ url: "/logo/shci-logo.png", type: "image/png" }],
+  },
   openGraph: {
-    title: "Seedtime & Harvest Church International",
-    description: "Welcome home! At SHCI, we are a Christ-centered, Spirit-filled, and Bible-believing community of believers in Dasmariñas, Cavite.",
-    url: "https://seedtimedasma.vercel.app",
-    siteName: "SHCI",
+    title: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/images/2.jpg",
-        width: 1152,
-        height: 1140,
-        alt: "Every decision we make, no matter how small, has the potential to change the course of our lives - Pastor Dhing Sarte",
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Seedtime & Harvest Church International — Making Jesus Known, One Life at a Time",
       },
     ],
-    locale: "en_US",
+    locale: "en_PH",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Seedtime & Harvest Church International",
-    description: "Welcome home! At SHCI, we are a Christ-centered, Spirit-filled, and Bible-believing community in Dasmariñas, Cavite.",
-    images: ["/images/2.jpg"],
+    title: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -47,13 +103,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Header />
-        {children}
-        <Footer />
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${plusJakarta.variable} ${geistMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#FAF7F2] font-sans text-[#171411] antialiased selection:bg-[#C86A2B]/20 selection:text-[#171411]">
+        <ChurchJsonLd />
+        <SmoothScrollProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#C86A2B] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          >
+            Skip to content
+          </a>
+          <SiteChrome>{children}</SiteChrome>
+        </SmoothScrollProvider>
       </body>
     </html>
   );
