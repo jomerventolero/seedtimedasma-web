@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { buildOgImageUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const cormorant = Cormorant_Garamond({
+const cormorant = localFont({
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  display: "swap",
+  src: [
+    {
+      path: "./fonts/CormorantGaramond-Roman.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/CormorantGaramond-Italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
