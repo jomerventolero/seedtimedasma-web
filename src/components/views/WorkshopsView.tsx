@@ -62,12 +62,21 @@ export function WorkshopsView({ workshops }: { workshops: WorkshopItem[] }) {
                   isImageLeft ? "lg:order-1" : "lg:order-2"
                 )}
               >
-                <div className="overflow-hidden rounded-2xl bg-[#F2EBE0]">
+                <div className="relative overflow-hidden rounded-2xl bg-[#12100E]">
                   <ParallaxImage
                     src={workshop.imageUrl}
                     alt={workshop.imageAlt}
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="aspect-[16/10] w-full rounded-2xl"
+                    imageClassName="grayscale contrast-[1.12] brightness-[0.84] transition-transform duration-700 hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12100E]/45 via-transparent to-[#12100E]/20"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 sanctuary-grain opacity-25 mix-blend-overlay"
                   />
                 </div>
               </div>
