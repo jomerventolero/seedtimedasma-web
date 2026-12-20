@@ -4,17 +4,25 @@ import { cookies } from "next/headers";
 export const ADMIN_COOKIE_NAME = "shci_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
-function getSessionSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.DATABASE_URL ||
-    "shci-local-fallback-secret-change-me"
-  );
+function getSessionSecret(): string | null {
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (!secret || secret.length < 32) {
+    return null;
+  }
+  return secret;
 }
 
 export function verifyAdminCredentials(email: string, password: string): boolean {
-  const expectedEmail = (process.env.ADMIN_EMAIL || "seedtimeharvest2019@gmail.com").trim().toLowerCase();
-  const expectedPassword = process.env.ADMIN_PASSWORD || "shci-studio-2026";
+  const expectedEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const expectedPassword = process.env.ADMIN_PASSWORD;
+
+  // Fail closed if environment variables are missing
+  if (!expectedEmail || !expectedPassword || !getSessionSecret()) {
+    console.error(
+      "Admin authentication misconfigured: ADMIN_EMAIL, ADMIN_PASSWORD, and ADMIN_SESSION_SECRET (>= 32 chars) must be set."
+    );
+    return false;
+  }
 
   const normalizedEmail = email.trim().toLowerCase();
   const emailBuf = Buffer.from(normalizedEmail);
@@ -33,26 +41,33 @@ export function verifyAdminCredentials(email: string, password: string): boolean
 }
 
 export function createSessionToken(email: string): string {
+  const secret = getSessionSecret();
+  if (!secret) {
+    throw new Error("ADMIN_SESSION_SECRET is not configured.");
+  }
+
   const payload = JSON.stringify({
     email: email.trim().toLowerCase(),
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
   });
   const encoded = Buffer.from(payload, "utf8").toString("base64url");
   const sig = crypto
-    .createHmac("sha256", getSessionSecret())
+    .createHmac("sha256", secret)
     .update(encoded)
     .digest("base64url");
   return `${encoded}.${sig}`;
 }
 
 export function verifySessionToken(token: string | undefined): { email: string } | null {
-  if (!token) return null;
+  const secret = getSessionSecret();
+  if (!token || !secret) return null;
+
   const parts = token.split(".");
   if (parts.length !== 2) return null;
 
   const [encoded, sig] = parts;
   const expectedSig = crypto
-    .createHmac("sha256", getSessionSecret())
+    .createHmac("sha256", secret)
     .update(encoded)
     .digest("base64url");
 

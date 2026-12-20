@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { ensureDatabaseSchema, getSql } from "@/lib/db";
+import { revalidatePublicPages } from "@/lib/revalidate-site";
+import { assertSameOrigin, sanitizeSafeUrl } from "@/lib/security";
 
 export async function PUT(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -33,6 +38,10 @@ export async function PUT(
     const focusAreasJson = Array.isArray(body.focus_areas)
       ? JSON.stringify(body.focus_areas.map((s) => String(s).trim()).filter(Boolean))
       : null;
+    const safeImageUrl =
+      body.image_url !== undefined
+        ? sanitizeSafeUrl(body.image_url, "") || null
+        : null;
 
     const rows = await sql`
       UPDATE church_workshops
@@ -41,7 +50,7 @@ export async function PUT(
         title = COALESCE(${body.title?.trim() || null}, title),
         subtitle = COALESCE(${body.subtitle?.trim() || null}, subtitle),
         description = COALESCE(${body.description?.trim() || null}, description),
-        image_url = COALESCE(${body.image_url?.trim() || null}, image_url),
+        image_url = COALESCE(${safeImageUrl}, image_url),
         image_alt = COALESCE(${body.image_alt?.trim() || null}, image_alt),
         focus_areas = COALESCE(${focusAreasJson}::jsonb, focus_areas),
         sort_order = COALESCE(${body.sort_order !== undefined ? Number(body.sort_order) : null}, sort_order),
@@ -55,6 +64,7 @@ export async function PUT(
       return NextResponse.json({ error: "Workshop not found." }, { status: 404 });
     }
 
+    revalidatePublicPages(["/workshops"]);
     return NextResponse.json({ item: rows[0] });
   } catch (error) {
     console.error("Update workshop failed:", error);
@@ -63,9 +73,12 @@ export async function PUT(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -79,6 +92,7 @@ export async function DELETE(
     }
 
     await sql`DELETE FROM church_workshops WHERE id = ${id}`;
+    revalidatePublicPages(["/workshops"]);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Delete workshop failed:", error);

@@ -2,7 +2,7 @@ import { GivingView } from "@/components/views/GivingView";
 import { getSiteSettings } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata = buildPageMetadata({
   title: "Online Giving & Generosity",

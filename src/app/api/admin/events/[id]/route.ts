@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { ensureDatabaseSchema, getSql } from "@/lib/db";
+import { revalidatePublicPages } from "@/lib/revalidate-site";
+import { assertSameOrigin, sanitizeSafeUrl } from "@/lib/security";
 
 export async function PUT(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -33,6 +38,11 @@ export async function PUT(
       return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
     }
 
+    const safeImage =
+      body.image !== undefined ? sanitizeSafeUrl(body.image, "") || null : null;
+    const safeHref =
+      body.href !== undefined ? sanitizeSafeUrl(body.href, "") || null : null;
+
     const rows = await sql`
       UPDATE church_events
       SET
@@ -43,9 +53,9 @@ export async function PUT(
         schedule_label = COALESCE(${body.schedule_label?.trim() || null}, schedule_label),
         description = COALESCE(${body.description?.trim() || null}, description),
         location = COALESCE(${body.location?.trim() || null}, location),
-        image = COALESCE(${body.image?.trim() || null}, image),
+        image = COALESCE(${safeImage}, image),
         image_alt = COALESCE(${body.image_alt?.trim() || null}, image_alt),
-        href = COALESCE(${body.href?.trim() || null}, href),
+        href = COALESCE(${safeHref}, href),
         sort_order = COALESCE(${body.sort_order !== undefined ? Number(body.sort_order) : null}, sort_order),
         published = COALESCE(${body.published !== undefined ? Boolean(body.published) : null}, published)
       WHERE id = ${id}
@@ -57,6 +67,7 @@ export async function PUT(
       return NextResponse.json({ error: "Event not found." }, { status: 404 });
     }
 
+    revalidatePublicPages(["/", "/events"]);
     return NextResponse.json({ item: rows[0] });
   } catch (error) {
     console.error("Update event failed:", error);
@@ -65,9 +76,12 @@ export async function PUT(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -81,6 +95,7 @@ export async function DELETE(
     }
 
     await sql`DELETE FROM church_events WHERE id = ${id}`;
+    revalidatePublicPages(["/", "/events"]);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Delete event failed:", error);

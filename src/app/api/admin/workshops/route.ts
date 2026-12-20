@@ -2,8 +2,13 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { ensureDatabaseSchema, getSql } from "@/lib/db";
+import { revalidatePublicPages } from "@/lib/revalidate-site";
+import { assertSameOrigin, sanitizeSafeUrl } from "@/lib/security";
 
 export async function POST(request: Request) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -25,7 +30,7 @@ export async function POST(request: Request) {
     const title = body.title?.trim() || "";
     const subtitle = body.subtitle?.trim() || "Worship Training";
     const description = body.description?.trim() || "";
-    const imageUrl = body.image_url?.trim() || "/images/guitar.jpg";
+    const imageUrl = sanitizeSafeUrl(body.image_url, "/images/guitar.jpg");
     const imageAlt = body.image_alt?.trim() || title;
     const focusAreas = Array.isArray(body.focus_areas)
       ? body.focus_areas.map((s) => String(s).trim()).filter(Boolean)
@@ -60,6 +65,7 @@ export async function POST(request: Request) {
                 focus_areas, sort_order, published, created_at
     `;
 
+    revalidatePublicPages(["/workshops"]);
     return NextResponse.json({ item: rows[0] }, { status: 201 });
   } catch (error) {
     console.error("Create workshop failed:", error);

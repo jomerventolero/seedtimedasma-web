@@ -3,6 +3,10 @@ import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getMediaQuota } from "@/lib/content-service";
 import { ensureDatabaseSchema, getSql, MEDIA_LIMITS } from "@/lib/db";
+import {
+  assertSameOrigin,
+  detectImageMimeFromMagicBytes,
+} from "@/lib/security";
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -29,6 +33,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -44,19 +51,6 @@ export async function POST(request: Request) {
       );
     }
 
-    if (
-      !MEDIA_LIMITS.ALLOWED_MIME_TYPES.includes(
-        file.type as (typeof MEDIA_LIMITS.ALLOWED_MIME_TYPES)[number]
-      )
-    ) {
-      return NextResponse.json(
-        {
-          error: "Unsupported image format. Please upload WebP, JPEG, or PNG.",
-        },
-        { status: 400 }
-      );
-    }
-
     if (file.size <= 0 || file.size > MEDIA_LIMITS.MAX_FILE_BYTES) {
       return NextResponse.json(
         {
@@ -65,6 +59,20 @@ export async function POST(request: Request) {
           )} KB per-file limit for the Neon free tier.`,
         },
         { status: 413 }
+      );
+    }
+
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+
+    // Verify real binary magic bytes instead of trusting client-supplied file.type
+    const verifiedMime = detectImageMimeFromMagicBytes(buffer);
+    if (!verifiedMime) {
+      return NextResponse.json(
+        {
+          error: "Invalid or unsupported image file. Only genuine WebP, JPEG, or PNG images are allowed.",
+        },
+        { status: 400 }
       );
     }
 
@@ -87,7 +95,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (quota.totalBytes + file.size > MEDIA_LIMITS.MAX_TOTAL_BYTES) {
+    if (quota.totalBytes + buffer.length > MEDIA_LIMITS.MAX_TOTAL_BYTES) {
       return NextResponse.json(
         {
           error: `Total media storage limit reached (${Math.round(
@@ -98,14 +106,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const arrayBuffer = await file.arrayBuffer();
-    const base64 = Buffer.from(arrayBuffer).toString("base64");
+    const base64 = buffer.toString("base64");
     const id = crypto.randomUUID();
-    const safeFilename = (file.name || "upload.webp").slice(0, 120);
+    const safeFilename = (file.name || "upload.webp").replace(/[^\w.\- ]/g, "").slice(0, 120) || "upload.webp";
 
     await sql`
       INSERT INTO media_assets (id, filename, mime_type, size_bytes, data_base64)
-      VALUES (${id}, ${safeFilename}, ${file.type}, ${file.size}, ${base64})
+      VALUES (${id}, ${safeFilename}, ${verifiedMime}, ${buffer.length}, ${base64})
     `;
 
     const updatedQuota = await getMediaQuota();
@@ -116,8 +123,8 @@ export async function POST(request: Request) {
         id,
         url: `/api/media/${id}`,
         filename: safeFilename,
-        mimeType: file.type,
-        sizeBytes: file.size,
+        mimeType: verifiedMime,
+        sizeBytes: buffer.length,
         mediaQuota: updatedQuota,
       },
       { status: 201 }

@@ -102,12 +102,27 @@ export default function SanctuaryDirectionsMap({
       const originMarker = L.marker([origin.lat, origin.lng], {
         icon: originIcon,
       }).addTo(group);
-      originMarker.bindPopup(
-        `<div style="font-family:var(--font-plus-jakarta),sans-serif;padding:2px 4px;">
-          <p style="font-weight:700;font-size:12px;margin:0 0 2px;color:#E2A25E;">Starting Point</p>
-          <p style="font-size:11px;margin:0;color:#F7F3EC;">${origin.label.replace(/</g, "&lt;")}</p>
-        </div>`
-      );
+
+      const popupContainer = document.createElement("div");
+      popupContainer.style.fontFamily = "var(--font-plus-jakarta), sans-serif";
+      popupContainer.style.padding = "2px 4px";
+
+      const popupHeading = document.createElement("p");
+      popupHeading.style.fontWeight = "700";
+      popupHeading.style.fontSize = "12px";
+      popupHeading.style.margin = "0 0 2px";
+      popupHeading.style.color = "#E2A25E";
+      popupHeading.textContent = "Starting Point";
+
+      const popupText = document.createElement("p");
+      popupText.style.fontSize = "11px";
+      popupText.style.margin = "0";
+      popupText.style.color = "#F7F3EC";
+      popupText.textContent = origin.label;
+
+      popupContainer.appendChild(popupHeading);
+      popupContainer.appendChild(popupText);
+      originMarker.bindPopup(popupContainer);
 
       const boundsPoints: Array<[number, number]> =
         routeCoordinates.length >= 2

@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { ensureDatabaseSchema, getSql } from "@/lib/db";
+import { revalidatePublicPages } from "@/lib/revalidate-site";
+import { assertSameOrigin, sanitizeSafeUrl } from "@/lib/security";
 
 export async function PUT(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -28,14 +33,21 @@ export async function PUT(
       return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
     }
 
+    const safeLink =
+      body.link !== undefined ? sanitizeSafeUrl(body.link, "") || null : null;
+    const safeThumbnail =
+      body.thumbnail !== undefined
+        ? sanitizeSafeUrl(body.thumbnail, "") || null
+        : null;
+
     const rows = await sql`
       UPDATE pulpit_messages
       SET
         title = COALESCE(${body.title?.trim() || null}, title),
         speaker = COALESCE(${body.speaker?.trim() || null}, speaker),
         excerpt = COALESCE(${body.excerpt !== undefined ? body.excerpt.trim() : null}, excerpt),
-        link = COALESCE(${body.link?.trim() || null}, link),
-        thumbnail = COALESCE(${body.thumbnail?.trim() || null}, thumbnail),
+        link = COALESCE(${safeLink}, link),
+        thumbnail = COALESCE(${safeThumbnail}, thumbnail),
         sort_order = COALESCE(${body.sort_order !== undefined ? Number(body.sort_order) : null}, sort_order),
         published = COALESCE(${body.published !== undefined ? Boolean(body.published) : null}, published)
       WHERE id = ${id}
@@ -46,6 +58,7 @@ export async function PUT(
       return NextResponse.json({ error: "Message not found." }, { status: 404 });
     }
 
+    revalidatePublicPages(["/livestream"]);
     return NextResponse.json({ item: rows[0] });
   } catch (error) {
     console.error("Update pulpit message failed:", error);
@@ -54,9 +67,12 @@ export async function PUT(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -70,6 +86,7 @@ export async function DELETE(
     }
 
     await sql`DELETE FROM pulpit_messages WHERE id = ${id}`;
+    revalidatePublicPages(["/livestream"]);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Delete pulpit message failed:", error);

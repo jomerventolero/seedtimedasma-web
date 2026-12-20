@@ -2,7 +2,7 @@ import { EventsView } from "@/components/views/EventsView";
 import { getPublicEvents } from "@/lib/content-service";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata = buildPageMetadata({
   title: "Events & Weekly Services",

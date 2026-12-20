@@ -2,8 +2,13 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { ensureDatabaseSchema, getSql } from "@/lib/db";
+import { revalidatePublicPages } from "@/lib/revalidate-site";
+import { assertSameOrigin, sanitizeSafeUrl } from "@/lib/security";
 
 export async function POST(request: Request) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -22,8 +27,8 @@ export async function POST(request: Request) {
     const title = body.title?.trim() || "";
     const speaker = body.speaker?.trim() || "SHCI Ministry";
     const excerpt = body.excerpt?.trim() || "";
-    const link = body.link?.trim() || "https://www.facebook.com/SHCIFAMILY";
-    const thumbnail = body.thumbnail?.trim() || "/images/pulpit/pulpit-01.jpg";
+    const link = sanitizeSafeUrl(body.link, "https://www.facebook.com/SHCIFAMILY");
+    const thumbnail = sanitizeSafeUrl(body.thumbnail, "/images/pulpit/pulpit-01.jpg");
     const sortOrder = Number.isFinite(body.sort_order) ? Number(body.sort_order) : 0;
     const published = body.published ?? true;
 
@@ -48,6 +53,7 @@ export async function POST(request: Request) {
       RETURNING id, title, speaker, excerpt, link, thumbnail, sort_order, published, created_at
     `;
 
+    revalidatePublicPages(["/livestream"]);
     return NextResponse.json({ item: rows[0] }, { status: 201 });
   } catch (error) {
     console.error("Create pulpit message failed:", error);

@@ -1,20 +1,22 @@
 import { renderSanctuaryOgImage } from "@/lib/og-render";
+import { OG_PAGE_PRESETS, resolveOgPageKey } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const title =
-    searchParams.get("title")?.trim() ||
-    "Seedtime & Harvest Church International";
-  const eyebrow =
-    searchParams.get("eyebrow")?.trim() ||
-    "Dasmariñas, Cavite · Sunday Worship 10:30 AM";
+  // Strict allowlist lookup prevents arbitrary query-string cache busting
+  const pageKey = resolveOgPageKey(searchParams.get("page"));
+  const preset = OG_PAGE_PRESETS[pageKey];
 
-  const image = await renderSanctuaryOgImage({ title, eyebrow });
+  const image = await renderSanctuaryOgImage({
+    title: preset.title,
+    eyebrow: preset.eyebrow,
+  });
+
   image.headers.set(
     "Cache-Control",
-    "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800"
+    "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000"
   );
   return image;
 }

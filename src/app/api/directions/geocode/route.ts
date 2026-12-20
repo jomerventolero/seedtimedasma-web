@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/security";
 
 const USER_AGENT = "SeedtimeHarvestChurchWeb/1.0 (seedtimeharvest2019@gmail.com)";
+const CACHE_HEADERS = {
+  "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+};
 
 interface NominatimItem {
   display_name?: string;
@@ -9,8 +13,12 @@ interface NominatimItem {
 }
 
 export async function GET(request: Request) {
+  const rateBlock = checkRateLimit(request, "directions-geocode", 20, 5 * 60_000);
+  if (rateBlock) return rateBlock;
+
   const { searchParams } = new URL(request.url);
-  const query = searchParams.get("q")?.trim();
+  const rawQuery = searchParams.get("q")?.trim();
+  const query = rawQuery ? rawQuery.slice(0, 160) : "";
   const lat = searchParams.get("lat")?.trim();
   const lng = searchParams.get("lng")?.trim();
 
@@ -47,19 +55,30 @@ export async function GET(request: Request) {
           lng: Number(item.lon),
         }));
 
-      return NextResponse.json({ results });
+      return NextResponse.json({ results }, { headers: CACHE_HEADERS });
     }
 
     if (lat && lng) {
       const numLat = Number(lat);
       const numLng = Number(lng);
-      if (Number.isNaN(numLat) || Number.isNaN(numLng)) {
+      if (
+        Number.isNaN(numLat) ||
+        Number.isNaN(numLng) ||
+        numLat < -90 ||
+        numLat > 90 ||
+        numLng < -180 ||
+        numLng > 180
+      ) {
         return NextResponse.json({ error: "Invalid coordinates." }, { status: 400 });
       }
 
+      // Round to 4 decimals (~11m) to improve Edge cache hit rate
+      const roundedLat = Number(numLat.toFixed(4));
+      const roundedLng = Number(numLng.toFixed(4));
+
       const url = new URL("https://nominatim.openstreetmap.org/reverse");
-      url.searchParams.set("lat", String(numLat));
-      url.searchParams.set("lon", String(numLng));
+      url.searchParams.set("lat", String(roundedLat));
+      url.searchParams.set("lon", String(roundedLng));
       url.searchParams.set("format", "json");
 
       const res = await fetch(url.toString(), {
@@ -72,19 +91,21 @@ export async function GET(request: Request) {
 
       if (!res.ok) {
         return NextResponse.json({
-          displayName: `${numLat.toFixed(5)}, ${numLng.toFixed(5)}`,
-          lat: numLat,
-          lng: numLng,
+          displayName: `${roundedLat}, ${roundedLng}`,
+          lat: roundedLat,
+          lng: roundedLng,
         });
       }
 
       const data = (await res.json()) as NominatimItem;
-      return NextResponse.json({
-        displayName:
-          data.display_name || `${numLat.toFixed(5)}, ${numLng.toFixed(5)}`,
-        lat: numLat,
-        lng: numLng,
-      });
+      return NextResponse.json(
+        {
+          displayName: data.display_name || `${roundedLat}, ${roundedLng}`,
+          lat: roundedLat,
+          lng: roundedLng,
+        },
+        { headers: CACHE_HEADERS }
+      );
     }
 
     return NextResponse.json(

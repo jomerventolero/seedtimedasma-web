@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/security";
 
 const CHURCH_COORDS = {
   lat: 14.3162976,
   lng: 120.9683693,
+};
+
+const CACHE_HEADERS = {
+  "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
 };
 
 function haversineMeters(
@@ -59,23 +64,30 @@ function formatStepInstruction(step: OsrmStep): string {
 }
 
 export async function GET(request: Request) {
+  const rateBlock = checkRateLimit(request, "directions-route", 20, 5 * 60_000);
+  if (rateBlock) return rateBlock;
+
   const { searchParams } = new URL(request.url);
-  const fromLat = Number(searchParams.get("fromLat"));
-  const fromLng = Number(searchParams.get("fromLng"));
+  const rawLat = Number(searchParams.get("fromLat"));
+  const rawLng = Number(searchParams.get("fromLng"));
 
   if (
-    Number.isNaN(fromLat) ||
-    Number.isNaN(fromLng) ||
-    fromLat < -90 ||
-    fromLat > 90 ||
-    fromLng < -180 ||
-    fromLng > 180
+    Number.isNaN(rawLat) ||
+    Number.isNaN(rawLng) ||
+    rawLat < -90 ||
+    rawLat > 90 ||
+    rawLng < -180 ||
+    rawLng > 180
   ) {
     return NextResponse.json(
       { error: "Valid fromLat and fromLng coordinates are required." },
       { status: 400 }
     );
   }
+
+  // Round to 4 decimals (~11m) to improve Edge cache hit rate
+  const fromLat = Number(rawLat.toFixed(4));
+  const fromLng = Number(rawLng.toFixed(4));
 
   try {
     const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${fromLng},${fromLat};${CHURCH_COORDS.lng},${CHURCH_COORDS.lat}?overview=full&geometries=geojson&steps=true`;
@@ -96,24 +108,25 @@ export async function GET(request: Request) {
           roadName: step.name?.trim() || "",
         }));
 
-        return NextResponse.json({
-          distanceMeters: Math.round(route.distance || 0),
-          durationSeconds: Math.round(route.duration || 0),
-          coordinates: coords.map(([lng, lat]) => [lat, lng] as [number, number]),
-          steps,
-          fallback: false,
-        });
+        return NextResponse.json(
+          {
+            distanceMeters: Math.round(route.distance || 0),
+            durationSeconds: Math.round(route.duration || 0),
+            coordinates: coords.map(([lng, lat]) => [lat, lng] as [number, number]),
+            steps,
+            fallback: false,
+          },
+          { headers: CACHE_HEADERS }
+        );
       }
     }
   } catch (error) {
     console.warn("OSRM routing unavailable, falling back to direct route:", error);
   }
 
-  // Graceful fallback: straight-line estimate
   const straightMeters = Math.round(
     haversineMeters(fromLat, fromLng, CHURCH_COORDS.lat, CHURCH_COORDS.lng)
   );
-  // Approximate road factor ~1.3x and 28 km/h urban speed
   const estimatedRoadMeters = Math.round(straightMeters * 1.3);
   const estimatedDurationSeconds = Math.max(
     60,

@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { ensureDatabaseSchema, getSql } from "@/lib/db";
+import { assertSameOrigin, checkRateLimit } from "@/lib/security";
 
 const SCALE_FIELDS = [
   "c_answer",
@@ -18,6 +19,12 @@ const SCALE_FIELDS = [
 ] as const;
 
 export async function POST(request: Request) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
+  const rateBlock = checkRateLimit(request, "piano", 5, 10 * 60_000);
+  if (rateBlock) return rateBlock;
+
   try {
     const body = (await request.json()) as Record<string, unknown>;
     const studentName =
@@ -30,10 +37,24 @@ export async function POST(request: Request) {
       );
     }
 
+    if (studentName.length > 120) {
+      return NextResponse.json(
+        { error: "Student name must be 120 characters or fewer." },
+        { status: 400 }
+      );
+    }
+
     const answers: Record<string, string> = {};
     for (const field of SCALE_FIELDS) {
       const value = body[field];
-      answers[field] = typeof value === "string" ? value.trim() : "";
+      const normalized = typeof value === "string" ? value.trim() : "";
+      if (normalized.length > 40) {
+        return NextResponse.json(
+          { error: "Scale answer exceeds maximum allowed length." },
+          { status: 400 }
+        );
+      }
+      answers[field] = normalized;
     }
 
     const ready = await ensureDatabaseSchema();

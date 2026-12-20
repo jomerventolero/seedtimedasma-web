@@ -55,6 +55,7 @@ function ConnectContent() {
     email: "",
     phone: "",
     message: "",
+    website: "", // honeypot
   });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -85,13 +86,14 @@ function ConnectContent() {
           phone: formData.phone,
           message: formData.message,
           visitorAddress,
+          website: formData.website,
         }),
       });
 
       if (!response.ok) throw new Error("Failed to submit");
 
       setStatus("success");
-      setFormData({ name: "", email: "", phone: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", message: "", website: "" });
     } catch (error) {
       setStatus("error");
       console.error(error);
@@ -235,6 +237,20 @@ function ConnectContent() {
                     </button>
                   </div>
                 )}
+
+                {/* Honeypot anti-bot field (hidden from real users) */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    type="text"
+                    id="website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  />
+                </div>
               </div>
 
               <div className="mt-7">
