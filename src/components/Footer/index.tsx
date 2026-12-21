@@ -96,7 +96,7 @@ const Footer = () => {
             <ul className="mt-5 space-y-4 text-sm">
               <li>
                 <p className="font-medium text-[#F7F3EC]">Sunday Worship Service</p>
-                <p className="font-mono text-xs text-[#E2A25E]">Sundays · 10:30 AM</p>
+                <p className="font-mono text-xs text-[#E2A25E]">Sundays · 10:00 AM</p>
               </li>
               <li>
                 <p className="font-medium text-[#F7F3EC]">Mid-Week Prayer &amp; Training</p>

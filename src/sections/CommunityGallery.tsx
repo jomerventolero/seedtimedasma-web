@@ -7,6 +7,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { CHURCH_INFO, SERMON_GALLERY, SermonReflection } from "@/lib/church-data";
 import { RevealText } from "@/components/motion/RevealText";
+import {
+  SANCTUARY_MONO_IMAGE_CLASS,
+  SanctuaryGrainOverlay,
+} from "@/components/motion/ParallaxImage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,8 +28,9 @@ function GalleryCard({ item }: { item: SermonReflection }) {
           alt={item.title}
           fill
           sizes="(max-width: 640px) 270px, 320px"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${SANCTUARY_MONO_IMAGE_CLASS}`}
         />
+        <SanctuaryGrainOverlay />
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5">

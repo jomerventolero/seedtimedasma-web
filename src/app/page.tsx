@@ -12,9 +12,9 @@ export const revalidate = 3600;
 export const metadata = buildPageMetadata({
   title: "Seedtime & Harvest Church International | Dasmariñas, Cavite",
   ogTitle: "Seedtime & Harvest Church International",
-  eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:30 AM",
+  eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:00 AM",
   description:
-    "Welcome home! At SHCI, we are a Christ-centered, Spirit-filled, and Bible-believing church in Dasmariñas, Cavite. Join us Sundays at 10:30 AM, Wednesdays at 7:00 PM, and Youth LAUD Fridays at 6:00 PM.",
+    "Welcome home! At SHCI, we are a Christ-centered, Spirit-filled, and Bible-believing church in Dasmariñas, Cavite. Join us Sundays at 10:00 AM, Wednesdays at 7:00 PM, and Youth LAUD Fridays at 6:00 PM.",
   path: "/",
 });
 

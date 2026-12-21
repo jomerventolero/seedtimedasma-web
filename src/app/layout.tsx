@@ -35,11 +35,11 @@ const geistMono = Geist_Mono({
 });
 
 const DEFAULT_DESCRIPTION =
-  "Welcome home! At Seedtime & Harvest Church International (SHCI), we are a Christ-centered, Spirit-filled, and Bible-believing church in Dasmariñas, Cavite. Join us every Sunday at 10:30 AM.";
+  "Welcome home! At Seedtime & Harvest Church International (SHCI), we are a Christ-centered, Spirit-filled, and Bible-believing church in Dasmariñas, Cavite. Join us every Sunday at 10:00 AM.";
 
 const DEFAULT_OG_IMAGE = buildOgImageUrl({
   title: SITE_NAME,
-  eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:30 AM",
+  eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:00 AM",
 });
 
 export const metadata: Metadata = {

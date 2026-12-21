@@ -35,8 +35,8 @@ export function ChurchJsonLd() {
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: "Sunday",
-        opens: "10:30",
-        closes: "12:30",
+        opens: "10:00",
+        closes: "12:00",
       },
       {
         "@type": "OpeningHoursSpecification",

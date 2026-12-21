@@ -58,6 +58,7 @@ export function GatheringsShowcase({
               src={sunday.image}
               alt={sunday.imageAlt}
               sizes="(max-width: 1024px) 100vw, 58vw"
+              vignette={false}
               className="!absolute inset-0 h-full w-full"
               imageClassName="transition-transform duration-700 group-hover:scale-105"
             />
@@ -91,6 +92,7 @@ export function GatheringsShowcase({
               src={midweek.image}
               alt={midweek.imageAlt}
               sizes="(max-width: 1024px) 100vw, 42vw"
+              vignette={false}
               className="!absolute inset-0 h-full w-full"
               imageClassName="transition-transform duration-700 group-hover:scale-105"
             />
@@ -124,6 +126,7 @@ export function GatheringsShowcase({
               src={youth.image}
               alt={youth.imageAlt}
               sizes="100vw"
+              vignette={false}
               className="!absolute inset-0 h-full w-full"
               imageClassName="object-center transition-transform duration-700 group-hover:scale-105"
             />

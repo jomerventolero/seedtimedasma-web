@@ -7,7 +7,7 @@ export const revalidate = 3600;
 export const metadata = buildPageMetadata({
   title: "Watch Online & Pulpit Messages",
   ogTitle: "Watch Online & Recent Pulpit Messages",
-  eyebrow: "SHCI Online Sanctuary · Sundays 10:30 AM PHT",
+  eyebrow: "SHCI Online Sanctuary · Sundays 10:00 AM PHT",
   description:
     "Watch Sunday Worship livestreams, count down to our next service, and read recent biblical reflections from the pulpit at Seedtime & Harvest Church International.",
   path: "/livestream",

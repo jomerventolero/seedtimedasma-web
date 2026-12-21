@@ -8,6 +8,10 @@ import { CHURCH_INFO } from "@/lib/church-data";
 import { RevealText } from "@/components/motion/RevealText";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { Magnetic } from "@/components/motion/Magnetic";
+import {
+  SANCTUARY_MONO_IMAGE_CLASS,
+  SanctuaryGrainOverlay,
+} from "@/components/motion/ParallaxImage";
 
 const PILLARS = ["Christ-Centered", "Spirit-Filled", "Bible-Believing"] as const;
 
@@ -44,9 +48,10 @@ export function WelcomeStory({
                       alt="Seedtime & Harvest Church International sanctuary family"
                       fill
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+                      className={`object-cover transition-transform duration-700 hover:scale-[1.03] ${SANCTUARY_MONO_IMAGE_CLASS}`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#12100E]/75 via-[#12100E]/20 to-transparent" />
+                    <SanctuaryGrainOverlay withVignette={false} />
 
                     <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
                       <Magnetic strength={0.22}>

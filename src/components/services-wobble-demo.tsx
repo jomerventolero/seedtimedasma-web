@@ -21,7 +21,7 @@ export function ServicesWobbleCardDemo() {
             Sunday Service
           </h2>
           <p className="mt-4 text-left text-lg text-white/90">
-            Join us for our main worship service every Sunday at 10:30 AM
+            Join us for our main worship service every Sunday at 10:00 AM
           </p>
         </div>
         <Image

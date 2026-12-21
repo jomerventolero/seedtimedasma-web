@@ -9,6 +9,6 @@ export const contentType = "image/png";
 export default async function TwitterImage() {
   return renderSanctuaryOgImage({
     title: "Seedtime & Harvest Church International",
-    eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:30 AM",
+    eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:00 AM",
   });
 }

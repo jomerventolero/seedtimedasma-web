@@ -1,13 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Facebook, Radio, Youtube } from "lucide-react";
 import { CHURCH_INFO, SERMON_GALLERY, SermonReflection } from "@/lib/church-data";
+import type { YoutubeLiveStatus } from "@/lib/youtube-live";
 import { RevealText } from "@/components/motion/RevealText";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { Magnetic } from "@/components/motion/Magnetic";
+import {
+  SANCTUARY_MONO_IMAGE_CLASS,
+  SanctuaryGrainOverlay,
+} from "@/components/motion/ParallaxImage";
 
 interface CountdownState {
   isLiveWindow: boolean;
@@ -27,12 +32,12 @@ function getNextSundayCountdown(): CountdownState {
   const minute = manilaNow.getUTCMinutes();
   const totalMinutesToday = hour * 60 + minute;
 
-  if (day === 0 && totalMinutesToday >= 10 * 60 + 30 && totalMinutesToday < 12 * 60 + 30) {
+  if (day === 0 && totalMinutesToday >= 10 * 60 && totalMinutesToday < 12 * 60) {
     return { isLiveWindow: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
   }
 
   let daysUntilSunday = (7 - day) % 7;
-  if (day === 0 && totalMinutesToday >= 12 * 60 + 30) {
+  if (day === 0 && totalMinutesToday >= 12 * 60) {
     daysUntilSunday = 7;
   }
 
@@ -42,7 +47,7 @@ function getNextSundayCountdown(): CountdownState {
       manilaNow.getUTCMonth(),
       manilaNow.getUTCDate() + daysUntilSunday,
       10,
-      30,
+      0,
       0
     )
   );
@@ -69,6 +74,9 @@ export function LivestreamView({
   youtubeEmbedUrl,
 }: LivestreamViewProps) {
   const [countdown, setCountdown] = useState<CountdownState | null>(null);
+  const [liveStatus, setLiveStatus] = useState<YoutubeLiveStatus | null>(null);
+  const [showFeaturedOverride, setShowFeaturedOverride] = useState(false);
+  const lastCheckedAtRef = useRef(0);
 
   useEffect(() => {
     setCountdown(getNextSundayCountdown());
@@ -77,6 +85,90 @@ export function LivestreamView({
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    let activeController: AbortController | null = null;
+    let isUnmounted = false;
+
+    const checkLive = async () => {
+      if (isUnmounted) return;
+      activeController?.abort();
+      const controller = new AbortController();
+      activeController = controller;
+      lastCheckedAtRef.current = Date.now();
+
+      try {
+        const res = await fetch("/api/youtube/live", {
+          signal: controller.signal,
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as Partial<YoutubeLiveStatus>;
+        if (!isUnmounted && typeof data.isLive === "boolean") {
+          setLiveStatus({
+            isLive: data.isLive,
+            videoId: typeof data.videoId === "string" ? data.videoId : null,
+            embedUrl: typeof data.embedUrl === "string" ? data.embedUrl : null,
+            watchUrl: typeof data.watchUrl === "string" ? data.watchUrl : null,
+            title: typeof data.title === "string" ? data.title : null,
+            checkedAt:
+              typeof data.checkedAt === "string"
+                ? data.checkedAt
+                : new Date().toISOString(),
+          });
+          if (!data.isLive) {
+            setShowFeaturedOverride(false);
+          }
+        }
+      } catch (err) {
+        if ((err as Error)?.name !== "AbortError") {
+          // Keep current state / clean Admin Studio fallback on network error
+        }
+      }
+    };
+
+    checkLive();
+
+    const pollTimer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        checkLive();
+      }
+    }, 90_000);
+
+    const handleVisibilityChange = () => {
+      if (
+        document.visibilityState === "visible" &&
+        Date.now() - lastCheckedAtRef.current > 60_000
+      ) {
+        checkLive();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      isUnmounted = true;
+      activeController?.abort();
+      clearInterval(pollTimer);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
+  const isChannelLive = Boolean(liveStatus?.isLive && liveStatus.embedUrl);
+  const isShowingLive = isChannelLive && !showFeaturedOverride;
+  const activeEmbedSrc =
+    isShowingLive && liveStatus?.embedUrl
+      ? `${liveStatus.embedUrl}?rel=0&autoplay=1&mute=1`
+      : `${youtubeEmbedUrl}?rel=0`;
+  const activeIframeKey =
+    isShowingLive && liveStatus?.videoId ? liveStatus.videoId : youtubeEmbedUrl;
+  const activeIframeTitle =
+    isShowingLive && liveStatus?.title
+      ? liveStatus.title
+      : "Seedtime & Harvest Church International Featured Broadcast";
+  const youtubeCtaHref =
+    isChannelLive && liveStatus?.watchUrl
+      ? liveStatus.watchUrl
+      : CHURCH_INFO.socials.youtube;
 
   const allMessages = [...pulpitMessages, ...SERMON_GALLERY];
 
@@ -93,15 +185,24 @@ export function LivestreamView({
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5">
-                <Radio
-                  className={`h-3.5 w-3.5 ${
-                    countdown?.isLiveWindow ? "animate-pulse text-emerald-400" : "text-[#E2A25E]"
-                  }`}
-                />
+                {isChannelLive ? (
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 animate-pulse rounded-full bg-red-500"
+                  />
+                ) : (
+                  <Radio
+                    className={`h-3.5 w-3.5 ${
+                      countdown?.isLiveWindow ? "animate-pulse text-emerald-400" : "text-[#E2A25E]"
+                    }`}
+                  />
+                )}
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F7F3EC]/90">
-                  {countdown?.isLiveWindow
-                    ? "Sunday Worship Service · Live Window"
-                    : "SHCI Online Sanctuary · Sundays 10:30 AM PHT"}
+                  {isChannelLive
+                    ? "Live Now on YouTube"
+                    : countdown?.isLiveWindow
+                      ? "Sunday Worship Service · Live Window"
+                      : "SHCI Online Sanctuary · Sundays 10:00 AM PHT"}
                 </span>
               </div>
 
@@ -117,47 +218,74 @@ export function LivestreamView({
               </div>
             </div>
 
-            {/* Next Service Countdown */}
-            <div className="rounded-2xl border border-white/12 bg-[#1A1714] px-6 py-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#B5ACA0]">
-                {countdown?.isLiveWindow ? "Service In Progress" : "Next Sunday Worship"}
-              </p>
-
-              {countdown ? (
-                countdown.isLiveWindow ? (
-                  <p className="mt-2 font-serif text-2xl font-semibold text-emerald-400">
-                    Gathering Live Now
+            {/* Live Broadcast Status / Next Service Countdown */}
+            <div className="rounded-2xl border border-white/12 bg-[#1A1714] px-6 py-5 lg:max-w-sm">
+              {isChannelLive ? (
+                <>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-red-400">
+                    YouTube Live Broadcast
                   </p>
-                ) : (
-                  <div className="mt-2 flex items-baseline gap-4 font-mono">
-                    <div>
-                      <span className="text-2xl font-semibold text-[#F7F3EC]">
-                        {String(countdown.days).padStart(2, "0")}
-                      </span>
-                      <span className="ml-1 text-[10px] text-[#B5ACA0]">D</span>
-                    </div>
-                    <div>
-                      <span className="text-2xl font-semibold text-[#F7F3EC]">
-                        {String(countdown.hours).padStart(2, "0")}
-                      </span>
-                      <span className="ml-1 text-[10px] text-[#B5ACA0]">H</span>
-                    </div>
-                    <div>
-                      <span className="text-2xl font-semibold text-[#F7F3EC]">
-                        {String(countdown.minutes).padStart(2, "0")}
-                      </span>
-                      <span className="ml-1 text-[10px] text-[#B5ACA0]">M</span>
-                    </div>
-                    <div>
-                      <span className="text-2xl font-semibold text-[#E2A25E]">
-                        {String(countdown.seconds).padStart(2, "0")}
-                      </span>
-                      <span className="ml-1 text-[10px] text-[#B5ACA0]">S</span>
-                    </div>
-                  </div>
-                )
+                  <p className="mt-2 font-serif text-2xl font-semibold text-[#F7F3EC]">
+                    Streaming Live Now
+                  </p>
+                  {liveStatus?.title ? (
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#B5ACA0]">
+                      {liveStatus.title}
+                    </p>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => setShowFeaturedOverride((prev) => !prev)}
+                    className="mt-3 text-xs font-medium text-[#E2A25E] underline-offset-4 transition-colors hover:text-[#F7F3EC] hover:underline"
+                  >
+                    {showFeaturedOverride
+                      ? "Return to Live Stream"
+                      : "Watch Featured Video"}
+                  </button>
+                </>
               ) : (
-                <p className="mt-2 font-mono text-lg text-[#F7F3EC]">Sundays · 10:30 AM</p>
+                <>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#B5ACA0]">
+                    {countdown?.isLiveWindow ? "Service In Progress" : "Next Sunday Worship"}
+                  </p>
+
+                  {countdown ? (
+                    countdown.isLiveWindow ? (
+                      <p className="mt-2 font-serif text-2xl font-semibold text-emerald-400">
+                        Gathering Live Now
+                      </p>
+                    ) : (
+                      <div className="mt-2 flex items-baseline gap-4 font-mono">
+                        <div>
+                          <span className="text-2xl font-semibold text-[#F7F3EC]">
+                            {String(countdown.days).padStart(2, "0")}
+                          </span>
+                          <span className="ml-1 text-[10px] text-[#B5ACA0]">D</span>
+                        </div>
+                        <div>
+                          <span className="text-2xl font-semibold text-[#F7F3EC]">
+                            {String(countdown.hours).padStart(2, "0")}
+                          </span>
+                          <span className="ml-1 text-[10px] text-[#B5ACA0]">H</span>
+                        </div>
+                        <div>
+                          <span className="text-2xl font-semibold text-[#F7F3EC]">
+                            {String(countdown.minutes).padStart(2, "0")}
+                          </span>
+                          <span className="ml-1 text-[10px] text-[#B5ACA0]">M</span>
+                        </div>
+                        <div>
+                          <span className="text-2xl font-semibold text-[#E2A25E]">
+                            {String(countdown.seconds).padStart(2, "0")}
+                          </span>
+                          <span className="ml-1 text-[10px] text-[#B5ACA0]">S</span>
+                        </div>
+                      </div>
+                    )
+                  ) : (
+                    <p className="mt-2 font-mono text-lg text-[#F7F3EC]">Sundays · 10:00 AM</p>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -166,8 +294,9 @@ export function LivestreamView({
           <div className="mt-12 overflow-hidden rounded-3xl border border-white/12 bg-[#1A1714] p-2 shadow-[0_30px_90px_rgba(0,0,0,0.45)]">
             <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
               <iframe
-                src={`${youtubeEmbedUrl}?rel=0`}
-                title="Seedtime & Harvest Church International Featured Broadcast"
+                key={activeIframeKey}
+                src={activeEmbedSrc}
+                title={activeIframeTitle}
                 className="absolute inset-0 h-full w-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -178,7 +307,7 @@ export function LivestreamView({
           {/* Stream Channels CTA */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-12">
             <p className="max-w-xl text-sm leading-relaxed text-[#B5ACA0]">
-              We stream our Sunday Worship Services on Facebook Live and share messages on YouTube. Need prayer while watching? Our pastors are ready to connect with you.
+              When our YouTube channel goes live, this player switches automatically to the broadcast — and we also stream on Facebook Live. Need prayer while watching? Our pastors are ready to connect with you.
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -195,13 +324,13 @@ export function LivestreamView({
               </Magnetic>
 
               <a
-                href={CHURCH_INFO.socials.youtube}
+                href={youtubeCtaHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-[#F7F3EC] transition-colors hover:border-[#E2A25E]/60 hover:bg-white/10"
               >
                 <Youtube className="h-4 w-4" />
-                <span>YouTube Channel</span>
+                <span>{isChannelLive ? "Watch Live on YouTube" : "YouTube Channel"}</span>
               </a>
             </div>
           </div>
@@ -248,8 +377,9 @@ export function LivestreamView({
                     alt={item.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                    className={`object-contain transition-transform duration-700 group-hover:scale-[1.03] ${SANCTUARY_MONO_IMAGE_CLASS}`}
                   />
+                  <SanctuaryGrainOverlay />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>

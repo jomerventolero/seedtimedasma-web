@@ -95,9 +95,7 @@ export function EventsView({ gatherings }: { gatherings: GatheringItem[] }) {
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 gap-8 md:grid-cols-2"
           >
-            {filtered.map((item) => {
-              const isWorkshop = item.id === "music-workshops" || item.category === "Music";
-              return (
+            {filtered.map((item) => (
               <article
                 key={item.id}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-[#171411]/10 bg-white shadow-[0_16px_45px_rgba(23,20,17,0.05)] transition-shadow duration-300 hover:shadow-[0_24px_60px_rgba(23,20,17,0.1)]"
@@ -110,23 +108,8 @@ export function EventsView({ gatherings }: { gatherings: GatheringItem[] }) {
                     parallax={false}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="h-full w-full"
-                    imageClassName={cn(
-                      "transition-transform duration-700 group-hover:scale-105 grayscale",
-                      isWorkshop && "contrast-[1.12] brightness-[0.84]"
-                    )}
+                    imageClassName="transition-transform duration-700 group-hover:scale-105"
                   />
-                  {isWorkshop && (
-                    <>
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12100E]/45 via-transparent to-[#12100E]/20"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 sanctuary-grain opacity-25 mix-blend-overlay"
-                      />
-                    </>
-                  )}
                   <div className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#12100E]/80 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E2A25E] backdrop-blur-sm">
                     <Clock className="h-3.5 w-3.5" />
                     <span>{item.scheduleLabel}</span>
@@ -170,8 +153,7 @@ export function EventsView({ gatherings }: { gatherings: GatheringItem[] }) {
                   </div>
                 </div>
               </article>
-              );
-            })}
+            ))}
           </motion.div>
         </AnimatePresence>
       </section>

@@ -184,7 +184,7 @@ export function GivingView({
                 In-Person Giving
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#5C534A]">
-                You may also give in person during our Sunday Worship Service (10:30 AM) at {CHURCH_INFO.fullAddress}. Have questions about giving?{" "}
+                You may also give in person during our Sunday Worship Service (10:00 AM) at {CHURCH_INFO.fullAddress}. Have questions about giving?{" "}
                 <Link href="/connect" className="font-semibold text-[#C86A2B] underline-offset-4 hover:underline">
                   Message our team
                 </Link>

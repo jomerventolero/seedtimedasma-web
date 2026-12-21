@@ -44,6 +44,7 @@ export default function AboutPage() {
             priority
             sizes="100vw"
             className="aspect-[16/9] w-full rounded-2xl lg:aspect-[21/9]"
+            imageClassName="transition-transform duration-700 hover:scale-[1.03]"
           />
         </div>
       </section>
@@ -157,6 +158,7 @@ export default function AboutPage() {
                   alt="Join the Seedtime & Harvest Church International family"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="aspect-[3/2] w-full rounded-2xl"
+                  imageClassName="transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
             </div>

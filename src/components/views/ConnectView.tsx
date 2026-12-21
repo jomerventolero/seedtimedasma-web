@@ -335,7 +335,7 @@ function ConnectContent() {
                   <div>
                     <p className="font-semibold text-[#171411]">Service Times</p>
                     <p className="mt-1 leading-relaxed text-[#5C534A]">
-                      Sunday Worship · 10:30 AM
+                      Sunday Worship · 10:00 AM
                       <br />
                       Mid-Week Prayer &amp; Training · Wed 7:00 PM
                       <br />

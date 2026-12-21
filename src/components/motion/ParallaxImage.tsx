@@ -8,6 +8,30 @@ import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
+export const SANCTUARY_MONO_IMAGE_CLASS =
+  "grayscale contrast-[1.12] brightness-[0.84]";
+
+export function SanctuaryGrainOverlay({
+  withVignette = true,
+}: {
+  withVignette?: boolean;
+}) {
+  return (
+    <>
+      {withVignette && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12100E]/45 via-transparent to-[#12100E]/20"
+        />
+      )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 sanctuary-grain opacity-25 mix-blend-overlay"
+      />
+    </>
+  );
+}
+
 interface ParallaxImageProps {
   src: string;
   alt: string;
@@ -17,6 +41,8 @@ interface ParallaxImageProps {
   priority?: boolean;
   parallax?: boolean;
   clipReveal?: boolean;
+  monochrome?: boolean;
+  vignette?: boolean;
 }
 
 export function ParallaxImage({
@@ -28,6 +54,8 @@ export function ParallaxImage({
   priority = false,
   parallax = true,
   clipReveal = true,
+  monochrome = true,
+  vignette = true,
 }: ParallaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mediaWrapRef = useRef<HTMLDivElement>(null);
@@ -95,7 +123,14 @@ export function ParallaxImage({
   }, [clipReveal, parallax]);
 
   return (
-    <div ref={containerRef} className={cn("relative overflow-hidden", className)}>
+    <div
+      ref={containerRef}
+      className={cn(
+        "relative overflow-hidden",
+        monochrome && "bg-[#12100E]",
+        className
+      )}
+    >
       <div ref={mediaWrapRef} className="relative h-[108%] w-full -top-[4%] will-change-transform">
         <Image
           src={src}
@@ -103,9 +138,14 @@ export function ParallaxImage({
           fill
           sizes={sizes}
           priority={priority}
-          className={cn("object-cover", imageClassName)}
+          className={cn(
+            "object-cover",
+            monochrome && SANCTUARY_MONO_IMAGE_CLASS,
+            imageClassName
+          )}
         />
       </div>
+      {monochrome && <SanctuaryGrainOverlay withVignette={vignette} />}
     </div>
   );
 }

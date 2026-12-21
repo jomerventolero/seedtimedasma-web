@@ -7,7 +7,7 @@ export const revalidate = 3600;
 export const metadata = buildPageMetadata({
   title: "Events & Weekly Services",
   ogTitle: "Weekly Gatherings & Church Schedule",
-  eyebrow: "Sundays 10:30 AM · Wednesdays 7 PM · Fridays 6 PM",
+  eyebrow: "Sundays 10:00 AM · Wednesdays 7 PM · Fridays 6 PM",
   description:
     "Join our weekly worship services, Mid-Week Prayer & Training, Youth LAUD gatherings, and Worship Music Workshops in Dasmariñas, Cavite.",
   path: "/events",

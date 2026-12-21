@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     const title = body.title?.trim() || "";
     const category = body.category?.trim() || "Worship";
     const dayLabel = body.day_label?.trim() || "Every Sunday";
-    const timeLabel = body.time_label?.trim() || "10:30 AM";
+    const timeLabel = body.time_label?.trim() || "10:00 AM";
     const scheduleLabel =
       body.schedule_label?.trim() || `${dayLabel.toUpperCase()} · ${timeLabel}`;
     const description = body.description?.trim() || "";

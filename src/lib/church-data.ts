@@ -15,6 +15,7 @@ export const CHURCH_INFO = {
     "https://www.google.com/maps/search/?api=1&query=Seedtime+%26+Harvest+Mission+Church+San+Nicolas+II+Dasmarinas+Cavite",
   youtubeEmbedUrl: "https://www.youtube.com/embed/jh23P4pv_J4",
   youtubeVideoId: "jh23P4pv_J4",
+  youtubeChannelId: "UC-KEWlanfq2_RRtm_XTneqg",
   socials: {
     facebook: "https://www.facebook.com/SHCIFAMILY",
     instagram: "https://instagram.com/seedtimechurchdasma",
@@ -53,8 +54,8 @@ export const WEEKLY_GATHERINGS: GatheringItem[] = [
     title: "Sunday Worship Service",
     category: "Worship",
     day: "Every Sunday",
-    time: "10:30 AM",
-    scheduleLabel: "SUN · 10:30 AM",
+    time: "10:00 AM",
+    scheduleLabel: "SUN · 10:00 AM",
     description:
       "Gather with the entire SHCI family for heartfelt worship, biblical preaching, prayer, and warm fellowship in the presence of God.",
     location: "Main Sanctuary · San Nicolas II, Dasmariñas",
@@ -305,7 +306,7 @@ export const CORE_VALUES = [
 ] as const;
 
 export const FAMILY_INVITATIONS = [
-  "Visit our Sunday Worship Service (10:30 AM)",
+  "Visit our Sunday Worship Service (10:00 AM)",
   "Plug into a Cell Group near you",
   "Volunteer on an outreach team",
   "Attend our Wednesday Equipping & Training Nights",

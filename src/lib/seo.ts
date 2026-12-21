@@ -9,7 +9,7 @@ export const SITE_NAME = "Seedtime & Harvest Church International";
 export const OG_PAGE_PRESETS = {
   home: {
     title: "Seedtime & Harvest Church International",
-    eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:30 AM",
+    eyebrow: "Dasmariñas, Cavite · Sunday Worship 10:00 AM",
   },
   about: {
     title: "A Christ-Centered Family in Dasmariñas",
@@ -17,11 +17,11 @@ export const OG_PAGE_PRESETS = {
   },
   events: {
     title: "Weekly Gatherings & Church Schedule",
-    eyebrow: "Sundays 10:30 AM · Wednesdays 7 PM · Fridays 6 PM",
+    eyebrow: "Sundays 10:00 AM · Wednesdays 7 PM · Fridays 6 PM",
   },
   livestream: {
     title: "Watch Online & Recent Pulpit Messages",
-    eyebrow: "SHCI Online Sanctuary · Sundays 10:30 AM PHT",
+    eyebrow: "SHCI Online Sanctuary · Sundays 10:00 AM PHT",
   },
   giving: {
     title: "Give With a Grateful Heart",

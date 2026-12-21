@@ -9,6 +9,7 @@ import { ArrowRight, Play } from "lucide-react";
 import { CHURCH_INFO } from "@/lib/church-data";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { RevealText } from "@/components/motion/RevealText";
+import { SANCTUARY_MONO_IMAGE_CLASS } from "@/components/motion/ParallaxImage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,7 +78,7 @@ export function HomeHero() {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-45"
+            className={`object-cover opacity-45 ${SANCTUARY_MONO_IMAGE_CLASS}`}
           />
         ) : (
           <video
@@ -107,7 +108,7 @@ export function HomeHero() {
           >
             <span className="h-2 w-2 rounded-full bg-[#E2A25E]" />
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F7F3EC]/90">
-              Dasmariñas, Cavite &nbsp;&middot;&nbsp; Sunday Worship 10:30 AM
+              Dasmariñas, Cavite &nbsp;&middot;&nbsp; Sunday Worship 10:00 AM
             </span>
           </div>
 
@@ -172,7 +173,7 @@ export function HomeHero() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2 font-mono text-xs uppercase tracking-[0.16em] text-[#B5ACA0]">
             <span>
-              <strong className="font-medium text-[#F7F3EC]">Sun</strong> 10:30 AM
+              <strong className="font-medium text-[#F7F3EC]">Sun</strong> 10:00 AM
             </span>
             <span>
               <strong className="font-medium text-[#F7F3EC]">Wed</strong> 7:00 PM

@@ -270,7 +270,7 @@ const Header = () => {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#B5ACA0]">
-                <span>SUN · 10:30 AM</span>
+                <span>SUN · 10:00 AM</span>
                 <span>WED · 7:00 PM</span>
                 <span>FRI · 6:00 PM</span>
               </div>

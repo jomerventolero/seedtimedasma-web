@@ -41,7 +41,7 @@ async function getAssetDataUris() {
 
 export async function renderSanctuaryOgImage({
   title = "Seedtime & Harvest Church International",
-  eyebrow = "Dasmariñas, Cavite · Sunday Worship 10:30 AM",
+  eyebrow = "Dasmariñas, Cavite · Sunday Worship 10:00 AM",
 }: {
   title?: string;
   eyebrow?: string;
@@ -249,7 +249,7 @@ export async function renderSanctuaryOgImage({
               letterSpacing: "0.08em",
             }}
           >
-            SUN 10:30 AM · WED 7:00 PM · FRI 6:00 PM
+            SUN 10:00 AM · WED 7:00 PM · FRI 6:00 PM
           </span>
         </div>
       </div>
